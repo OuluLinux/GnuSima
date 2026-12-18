@@ -1,0 +1,45 @@
+@startuml memory-model
+' Memory model. Sources: paper Fig 6.10/6.11 (PDF p.117-119, EXPLICIT); wiki Memory_access
+' (oldid 483, EXPLICIT class/interface names); wiki Simulator_Composition (memory creation).
+skinparam shadowing false
+set separator none
+skinparam componentStyle rectangle
+package "Paper (conceptual)" {
+  component "Layer 3: psyche (functions F..)" as P3
+  component "Layer 2: memory access control" as P2
+  package "Layer 1: storage" {
+    database "Long-term memory\n(ROM-like, never forgotten)" as LTM
+    database "Short-term memory\n(~3 s unless refreshed)" as STM
+  }
+  package "Cyclic storage (simulation artefact)" {
+    database "DT1 psychic intensity\n(libido buffer)" as DT1
+    database "DT2 repressed contents" as DT2
+    database "DT3 neutralized psychic intensity" as DT3
+    database "DT4 pleasure\n(paper only, not in v38)" as DT4
+  }
+  P3 --> P2
+  P2 --> LTM
+  P2 --> STM
+  P3 --> DT1
+  P3 --> DT2
+  P3 --> DT3
+  P3 --> DT4
+}
+package "Wiki Memory_access (implementation)" {
+  component "Application layer:\ntop-level modules\n(clsModuleBaseKB)" as A
+  interface itfModuleMemoryAccess
+  component "Service layer:\nclsLongTermMemoryHandler\nsearch, manipulation,\nclsPsychicSpreadActivation" as S
+  interface itfSearchSpaceAccess
+  component "Database layer\n(search space;\nclsSearchSpaceManager)" as D
+  A --> itfModuleMemoryAccess
+  itfModuleMemoryAccess <|.. S
+  S --> itfSearchSpaceAccess
+  itfSearchSpaceAccess <|.. D
+  component "clsPsychicSpreadActivationNode\n(one per activated image)" as N
+  S --> N
+}
+note bottom of D
+  Implementing itfSearchSpaceAccess by clsSearchSpaceManager is INFERRED
+  (Simulator_Composition names clsSearchSpaceManager as the created memory).
+end note
+@enduml

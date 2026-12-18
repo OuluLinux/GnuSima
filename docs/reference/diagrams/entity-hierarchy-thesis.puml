@@ -1,0 +1,50 @@
+@startuml entity-hierarchy-thesis
+' Conceptual entity hierarchy described in the text of wiki Simulator_Structure (oldid 725,
+' Deutsch PhD ch.4). Text-only reconstruction (EXPLICIT text, the layout is mine).
+skinparam shadowing false
+set separator none
+abstract class Entity
+class MobileEntity
+class StationaryEntity
+interface Mobile
+interface Stationary
+interface Body
+interface DecisionUnit
+interface Flesh
+class Landmark
+class Wall
+class LargeStone
+class InAnimate
+class Stone
+class Can
+class Cake
+class Animate
+class Plant
+class Animal
+class "ARSIN Agent" as ARSIN
+Entity <|-- MobileEntity
+Entity <|-- StationaryEntity
+MobileEntity ..|> Mobile
+StationaryEntity ..|> Stationary
+StationaryEntity <|-- Landmark
+StationaryEntity <|-- Wall
+StationaryEntity <|-- LargeStone
+MobileEntity <|-- InAnimate
+InAnimate <|-- Stone
+InAnimate <|-- Can
+InAnimate <|-- Cake
+MobileEntity <|-- Animate
+Animate <|-- Plant
+Animate <|-- Animal
+Animate <|-- ARSIN
+Animal ..|> Body
+ARSIN ..|> Body
+ARSIN ..|> DecisionUnit
+Plant ..|> Flesh
+Animal ..|> Flesh
+note bottom of Flesh
+  Consumables implement Flesh: one method returning
+  (list of nutrition fractions per unit, amount withdrawn).
+  Which concrete classes implement Flesh is not listed [?].
+end note
+@enduml

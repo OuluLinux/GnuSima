@@ -1,0 +1,39 @@
+@startuml selection-track
+' Selection track data flow. Source: image b/b5/DecisonMaking2.png (wiki Selection_track).
+' Labels EXPLICIT. "Fxx" is unnumbered in the image (later F69 "Extraction of possible goals": INFERENCE).
+skinparam shadowing false
+set separator none
+left to right direction
+rectangle "F21: Conversion to secondary\nprocess for perception" as F21
+rectangle "Fxx: Extraction of\nreachable goals" as FXX
+rectangle "F23: External perception\n(focused)" as F23
+rectangle "F51: Reality check\nwish fulfillment" as F51
+rectangle "F20: Inner perception\n(affects)" as F20
+rectangle "F8: Conversion to secondary\nprocess for drive-wishes" as F8
+rectangle "F26: Decision making" as F26
+rectangle "F52: Generation of\nimaginary actions" as F52
+rectangle "F53: Reality check\naction planning" as F53
+rectangle "F29: Evaluation of\nimaginary actions" as F29
+database "Short Term Memory" as STM
+database "Environmental Image" as ENV
+rectangle "Action" as ACT
+F21 --> FXX : Perceived Image, Acts
+FXX --> F23 : Perceived Image, Reachable Goals
+F23 --> F51 : Reduced Perceived Image, Reachable Goals
+F51 --> F26 : Initialized Reachable Goals
+F20 --> F26 : Feeling Goals
+F8 --> F26 : Drive Goals
+F26 --> F52 : Reduced Reachable Goals
+F52 --> F53
+F53 --> F29
+F29 --> ACT
+STM --> F23 : Previous Action
+STM --> F51 : Previous Goal, Previous Action
+F51 --> ENV : Reduced Perceived Image
+ENV --> F51 : Environmental Image
+STM --> F26 : All Previous, Reachable Goals
+F26 --> STM : Selected Drive Goal / Feeling Goal
+ENV --> F52 : Environmental Image
+ENV --> F53 : Environmental Image
+F29 --> STM : Selected Reachable Goal, Action
+@enduml

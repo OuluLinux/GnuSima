@@ -1,0 +1,51 @@
+@startuml data-structures-paper
+' Conceptual data model from the 2015 paper (Ch.6, Fig 6.1-6.3, 6.6-6.9; PDF p.105-117).
+' Multiplicities are from the paper text (EXPLICIT); class names are the paper's terms, not code names.
+skinparam shadowing false
+set separator none
+package "Primary process (unconscious)" {
+  class TP as "Thing presentation (TP)" {
+    atomic; valuated by quota of affect
+  }
+  class TPM as "Thing presentation mesh (TPM)" {
+    association type + identifier (e.g. IMAGE, name)
+  }
+  class DM as "Drive mesh (DM)" {
+    component: aggressive | libidinous
+    partial drive
+    quota of affect 0..1
+  }
+  class "Drive source" as DS
+  class "Aim of drive" as AIM
+  class "Drive object" as OBJ
+  class "PP association\n(undirected, weighted)" as PA
+}
+package "Secondary process ((pre)conscious)" {
+  class WP as "Word presentation (WP)"
+  class WPM as "Word presentation mesh (WPM)"
+  class "SP association\n(directed: hasNext, hasSuper, hasPart, ...)" as SA
+  class Act
+  class Goal
+  class WPS as "Word presentation sequence (WPS)"
+}
+TPM "1" *-- "1..*" PA : owns
+PA --> TPM
+PA --> TP
+PA --> DM
+DM "*" --> "1" DS
+DM "*" --> "1" AIM
+DM "*" --> "1" OBJ
+DS "1" -- "2" DM : aggressive + libidinous
+WPM "1" -- "1..*" SA
+SA --> WP
+SA --> WPM
+WPM "1" --> "1..*" TPM : word -> thing
+Act --|> WPM
+Goal --|> WPM
+WPS --|> WPM
+note bottom of WPS : antecessor / successor links
+note right of TP
+  TPM cannot exist without TP and vice versa (paper Ch.6).
+  TP was added for performance.
+end note
+@enduml

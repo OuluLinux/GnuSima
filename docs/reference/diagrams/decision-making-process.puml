@@ -1,0 +1,27 @@
+@startuml decision-making-process
+' Decision making component and process model. Source: image d/d5/DecisonMaking.png (wiki Selection_track).
+skinparam shadowing false
+set separator none
+start
+fork
+  :1a) Extract possible, reachable goals;
+fork again
+  :1b) Extract Feelings;
+fork again
+  :1c) Extract Drives;
+end fork
+repeat
+  :2a) Initialize new goals /\n2b) process continued goal;
+  :3) Select one need and all applicable,\nreachable goals;
+  :4a) Generate plans for each reachable goal /\n4b) Calculate effort for each goal;
+  :5) Select one reachable goal to execute;
+repeat while (6) Provide selected, reachable goal to 2b)) is (next cycle)
+stop
+note right
+  a) Component model (same image): Extraction of Goals;
+  Preparation of goals; Decision Making - Selection of Need;
+  Preparation of Action Plans; Decision Making - Evaluation
+  of Reachable Goals.
+  In the image, 1b and 1c join at step 3 [layout simplified here].
+end note
+@enduml

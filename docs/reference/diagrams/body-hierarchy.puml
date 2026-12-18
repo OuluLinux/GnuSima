@@ -1,0 +1,69 @@
+@startuml body-hierarchy
+' Body hierarchies. Sources: images e/e9/Body.png (wiki Simulator_Composition),
+' 9/9e/Body_diagram.png and 1/1e/Richbody_uml.png (wiki Simulator_Structure). EXPLICIT names.
+skinparam shadowing false
+set separator none
+package "Implementation names (Body.png)" {
+  abstract class clsBaseBody
+  class clsSimpleBody
+  class clsMeatBody
+  class clsComplexBody
+  class clsFlesh
+  package IO {
+    class clsExternalIO
+    class clsInternalIO
+  }
+  package Biosystem {
+    class clsInternalSystem
+    class clsIntraBodySystem
+    class clsInterBodyWorldSystem
+  }
+  package Brain {
+    class clsBrainSocket
+  }
+  clsBaseBody <|-- clsSimpleBody
+  clsBaseBody <|-- clsMeatBody
+  clsBaseBody <|-- clsComplexBody
+  clsMeatBody *-- "1" clsFlesh
+  clsComplexBody *-- "1" clsExternalIO
+  clsComplexBody *-- "1" clsInternalIO
+  clsComplexBody *-- "1" clsInternalSystem
+  clsComplexBody *-- "1" clsIntraBodySystem
+  clsComplexBody *-- "1" clsInterBodyWorldSystem
+  clsComplexBody *-- "1" clsBrainSocket
+}
+package "Thesis names (Body_diagram.png, Richbody_uml.png)" {
+  abstract class AbstractBody
+  class Meat
+  class Simple
+  class Rich
+  class InterBodyWorldSystem
+  class IntraBodySystem
+  class ReflexSystem
+  class InternalSystem
+  AbstractBody <|-- Meat
+  AbstractBody <|-- Simple
+  AbstractBody <|-- Rich
+  Rich *-- InterBodyWorldSystem
+  Rich *-- IntraBodySystem
+  Rich *-- ReflexSystem
+  Rich *-- InternalSystem
+  InterBodyWorldSystem *-- DamageLightning
+  InterBodyWorldSystem *-- DamageBump
+  InterBodyWorldSystem *-- ConsumeFood
+  IntraBodySystem *-- DamageNutrition
+  IntraBodySystem *-- BodyColor
+  IntraBodySystem *-- Growth
+  IntraBodySystem *-- DamageTemperature
+  ReflexSystem *-- PainReflex
+  InternalSystem *-- Health
+  InternalSystem *-- FastMessenger
+  InternalSystem *-- SlowMessenger
+  InternalSystem *-- Temperature
+  InternalSystem *-- Flesh
+  InternalSystem *-- Stomach
+  InternalSystem *-- EnergyConsumption
+  InternalSystem *-- Stamina
+}
+note "Body_diagram.png labels: BaseBody <|-- SimpleBody, ComplexBody, MeatBody.\nSimulator_Structure text lists InterBodyWorldSystem parts as\nDamageBite, DamageLightning, ConsumeFood (image: DamageBump) [?]." as N1
+@enduml

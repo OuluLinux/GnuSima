@@ -1,0 +1,61 @@
+@startuml drive-cycle
+' Drive satisfaction cycle. Source: image 6/62/Drive_satisfaction.jpg (wiki Drives, oldid 756).
+' Box names copied as printed (Visiual, Messanger: sic). EXPLICIT, except the EAT branch [?].
+skinparam shadowing false
+set separator none
+skinparam componentStyle rectangle
+package "Action Executors" {
+  [BEAT]
+  [EAT]
+  [GIVE]
+}
+package "Body Systems" {
+  [Visiual Information]
+  [Erogenous Zones System]
+  [Stomach System]
+}
+package "Sensor Extern" {
+  [Sensor Vision]
+}
+package "Messanger Systems" {
+  [Fast Messanger]
+  [Slow Messanger]
+}
+package "Psychic Apparatus" {
+  [Perception]
+  [Psychic Intensity Discharge]
+  [Libido]
+  package "Drive Buffer" {
+    package "Drive Buffer Sexual" {
+      [Oral Aggr]
+      [Oral Lib]
+      [Anal Aggr]
+    }
+    package "Drive buffer Self Preservation" {
+      [Stomach Aggr]
+      [Stomach Lib]
+      [Rectum Aggr]
+    }
+  }
+  [Drive Generation]
+  [Act Analyses]
+  [Action Generation]
+}
+[BEAT] --> [Visiual Information]
+[EAT] --> [Erogenous Zones System]
+[EAT] ..> [Stomach System] : [?]
+[Visiual Information] --> [Sensor Vision]
+[Sensor Vision] --> [Perception]
+[Perception] --> [Psychic Intensity Discharge]
+[Psychic Intensity Discharge] --> [Drive Buffer]
+[Libido] --> [Drive Buffer Sexual]
+[Erogenous Zones System] --> [Fast Messanger]
+[Fast Messanger] --> [Drive Buffer Sexual]
+[Stomach System] --> [Slow Messanger]
+[Slow Messanger] --> [Drive buffer Self Preservation]
+[Drive Buffer] --> [Drive Generation]
+[Drive Generation] --> [Act Analyses]
+[Act Analyses] --> [Drive Buffer]
+[Act Analyses] --> [Action Generation]
+[Action Generation] --> [Action Executors]
+@enduml

@@ -1,0 +1,205 @@
+@startuml overview-functional-model-v38
+' Reconstruction of the SiMA/ARS functional model, version v38e
+' ("functional_model_110426_V38e_en.vsd").
+' Sources:
+'   web/overview/functional_model_110426_V38e_en_files/png_1_Q-Cq.png (image, read visually)
+'   web/overview/functional_model_110426_V38e_en.html (image map: 128 areas)
+'   web/ars-model/sima.ict.tuwien.ac.at/ars-model/v38/top-down-level-4/f*/ (Inputs/Outputs lists)
+' Evidence: node names, colours, shapes and solid-edge labels are EXPLICIT (image + ARS pages).
+' Where the image and the ARS pages disagree, the ARS "Outputs" list was followed
+' and the disagreement is listed in docs/reference/03-overview-graph.md.
+' Dashed edges = "Interface to temporal data base" (legend, explicit);
+' the DT1/DT2/DT3 identity of each dashed edge is INFERRED from colour + ARS memory lists.
+' Rectangle shape in the original = "Access to static data base" (DSnn), shown here as <<static_db>>.
+
+left to right direction
+skinparam shadowing false
+set separator none
+hide stereotype
+skinparam defaultFontSize 11
+skinparam rectangle {
+  RoundCorner 18
+}
+skinparam rectangle<<body>> {
+  BackgroundColor #F5A65B
+}
+skinparam rectangle<<id>> {
+  BackgroundColor #9BD770
+}
+skinparam rectangle<<ego>> {
+  BackgroundColor #5B9BD5
+}
+skinparam rectangle<<superego>> {
+  BackgroundColor #E04040
+}
+skinparam rectangle<<static_db>> {
+  RoundCorner 0
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+}
+
+rectangle "World / Body / Physics" as WORLD
+
+package "Neural layer" {
+  rectangle "F39 Seeking system\n(Libido source)\n[DP1]" as F39 <<body>>
+  rectangle "F01 Sensors metabolism\n[DP2]" as F01 <<body>>
+  rectangle "F10 Sensors environment\n[DP3]" as F10 <<body>>
+  rectangle "F12 Sensors body\n[DP4]" as F12 <<body>>
+  rectangle "F32 Actuators\n[DP5]" as F32 <<body>>
+}
+
+package "Neurosymbolic layer" {
+  rectangle "F40 Neurosymbolization\nof libido" as F40 <<body>>
+  rectangle "F02 Neurosymbolization\nof needs" as F02 <<body>>
+  rectangle "F11 Neurosymbolization\nenvironment" as F11 <<body>>
+  rectangle "F13 Neurosymbolization\nbody" as F13 <<body>>
+  rectangle "F31 Neuro-desymbolization\naction commands" as F31 <<body>>
+}
+
+package "Mental layer" {
+  package "Primary process (thing presentations, unconscious) / pleasure principle" {
+    rectangle "F41 Libidostasis" as F41 <<id>>
+    rectangle "F43 Separation into\npartial sexual drives\n[DP6]" as F43 <<id>>
+    rectangle "F03 Generation of\nself-preservation drives" as F03 <<id>>
+    rectangle "F04 Fusion of\nself-preservation drives" as F04 <<id>>
+    rectangle "F48 Accumulation of\naffects for drives" as F48 <<id>>
+    rectangle "F62 Drive objects\nand actions\n(DS62)" as F62 <<id>><<static_db>>
+    rectangle "F57 Memory traces\nfor drives\n(DS57)" as F57 <<id>><<static_db>>
+    rectangle "F49 Primal repression\nfor drives\n[DP7]" as F49 <<id>>
+    rectangle "F54 Emersion of\nblocked drive content" as F54 <<id>>
+    rectangle "F14 External perception\n(DS14)" as F14 <<ego>><<static_db>>
+    rectangle "F46 Fusion with\nmemory traces\n(DS46)" as F46 <<ego>><<static_db>>
+    rectangle "F37 Primal repression\nfor perception\n[DP7]" as F37 <<id>>
+    rectangle "F35 Emersion of\nblocked content" as F35 <<id>>
+    rectangle "F45 Libido discharge" as F45 <<id>>
+    rectangle "F18 Composition of\naffects for perception" as F18 <<id>>
+    rectangle "F56 Desexualization/\nNeutralization\n[DP9]" as F56 <<ego>>
+    rectangle "F55 Super-Ego proactive\n[DP10]" as F55 <<superego>>
+    rectangle "F07 Super-Ego reactive\n[DP11]" as F07 <<superego>>
+    rectangle "F06 Defense mechanisms\nfor drives\n[DP12]" as F06 <<ego>>
+    rectangle "F19 Defense mechanisms\nfor perception\n[DP13]" as F19 <<ego>>
+    rectangle "F47 Conversion to\nprimary process" as F47 <<ego>>
+  }
+  package "Secondary process (thing + word presentations, (pre)conscious) / reality principle" {
+    rectangle "F21 Conversion to secondary\nprocess for perception\n(DS21)" as F21 <<ego>><<static_db>>
+    rectangle "F08 Conversion to secondary\nprocess for drive-wishes\n(DS08)" as F08 <<ego>><<static_db>>
+    rectangle "F20 Inner perception\n(affects)\n[DP14]" as F20 <<ego>>
+    rectangle "F61 Localization\n(DS61)" as F61 <<ego>><<static_db>>
+    rectangle "F23 External perception\n(focused)" as F23 <<ego>>
+    rectangle "F51 Reality check\nwish fulfillment\n(DS51)" as F51 <<ego>><<static_db>>
+    rectangle "F26 Decision making\n(DS26)" as F26 <<ego>><<static_db>>
+    rectangle "F52 Generation of\nimaginary actions\n(DS52)" as F52 <<ego>><<static_db>>
+    rectangle "F53 Reality check\naction planning\n(DS53)" as F53 <<ego>><<static_db>>
+    rectangle "F29 Evaluation of\nimaginary actions" as F29 <<ego>>
+    rectangle "F30 Motility control\n(DS30)" as F30 <<ego>><<static_db>>
+  }
+}
+
+database "DT1 Libido buffer" as DT1
+database "DT2 Repressed content" as DT2
+database "DT3 Psychic energy\n(page title: 'Psychich energy')" as DT3
+
+' ---- sexual drive track ----
+WORLD --> F39 : I0.1 (constant libido source)
+WORLD --> F39 : I0.2 (erogenous zones)
+F39 --> F40 : I1.1
+F40 --> F41 : I2.1
+F41 --> F43 : I3.1
+F43 --> F48 : I3.3
+' ---- self-preservation drive track ----
+WORLD --> F01 : I0.3
+F01 --> F02 : I1.2
+F02 --> F03 : I2.2
+F03 --> F04 : I3.2
+F04 --> F48 : I3.4
+' ---- perception tracks ----
+WORLD --> F10 : I0.4
+F10 --> F11 : I1.3
+F11 --> F14 : I2.3
+WORLD --> F12 : I0.5
+F12 --> F13 : I1.4
+F13 --> F14 : I2.4
+F14 --> F46 : I2.6
+' ---- drive representatives ----
+F48 --> F62 : I4.1
+F62 --> F57 : I5.20
+F62 --> F46 : I5.20
+F46 --> F57 : I5.6
+F46 --> F37 : I5.6
+F57 --> F49 : I5.1
+F49 --> F54 : I5.2
+F54 --> F56 : I5.3
+F56 --> F55 : I5.4
+' ---- perception chain ----
+F37 --> F35 : I5.7
+F35 --> F45 : I5.8
+F45 --> F18 : I5.9
+F18 --> F07 : I5.10
+F47 --> F46 : I5.19
+' ---- super-ego and defense ----
+F55 --> F06 : I5.5
+F55 --> F07 : I5.12
+F55 --> F19 : I5.14
+F07 --> F06 : I5.13
+F07 --> F19 : I5.11
+F06 --> F08 : I5.18
+F06 --> F20 : I5.17
+F19 --> F20 : I5.16
+F19 --> F21 : I5.15
+' ---- secondary process ----
+F21 --> F20 : I6.4
+F08 --> F20 : I6.5
+F21 --> F61 : I6.1
+F08 --> F23 : I6.3
+F61 --> F23 : I6.12
+F20 --> F26 : I6.2
+F20 --> F29 : I6.2
+F23 --> F51 : I6.6
+F51 --> F26 : I6.7
+F26 --> F52 : I6.8
+F52 --> F29 : I6.9
+F52 --> F53 : I6.9
+F52 --> F47 : I6.9
+F53 --> F29 : I6.10
+F29 --> F30 : I6.11
+F29 --> F52 : I6.11
+F30 --> F31 : I2.5
+F30 --> F52 : I2.5
+F31 --> F32 : I1.5
+F32 --> WORLD : I0.6
+
+' ---- temporal data bases (dashed; identity inferred from colour) ----
+F43 ..> DT1
+DT1 ..> F45
+DT1 ..> F56
+F06 ..> DT2
+F19 ..> DT2
+DT2 ..> F35
+DT2 ..> F54
+F56 ..> DT3
+DT3 ..> F55
+DT3 ..> F07
+DT3 ..> F21
+DT3 ..> F20
+DT3 ..> F08
+DT3 ..> F61
+DT3 ..> F23
+DT3 ..> F51
+DT3 ..> F26
+DT3 ..> F52
+DT3 ..> F53
+DT3 ..> F29
+DT3 ..> F30
+
+legend right
+  Colours (legend of the original figure):
+  orange = organs for perception & action, neural and neurosymbolic processing
+  green  = Id: unconscious, thing presentations and affects
+  blue   = Ego: partly unconscious, mostly pre- and conscious, thing + word presentations
+  red    = Super-Ego: unconscious, internalized rules
+  [DPn]  = access to parameter data base (personality parameter tab)
+  (DSnn) = access to static data base (rectangle shape in the original)
+  dashed = interface to temporal data base (DT1..DT3)
+endlegend
+@enduml

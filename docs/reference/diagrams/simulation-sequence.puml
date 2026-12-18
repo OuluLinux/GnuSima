@@ -1,0 +1,52 @@
+@startuml simulation-sequence
+' Start-up and step sequence. Sources: wiki Simulator_Composition (images d/d3/Scheduler.png,
+' 6/67/Clssimplepropertyloader.png) and Simulator_Structure (image 2/28/Sim_sequence.png).
+' Message names copied from the images; typos normalised (the images print
+' "decisioinunit" and "create(decisiionunit)"). Last phase: "execute" in Scheduler.png,
+' "act" in Sim_sequence.png.
+skinparam shadowing false
+set separator none
+actor User
+participant "sim.ScenarioSelector" as SEL
+participant "sim.SimulatorMain\n(GUI, MASON GUIState)" as SM
+participant "sim.clsMain\n(MASON SimState)" as MAIN
+participant "Scheduler" as SCH
+participant "clsSimplePropertyLoader" as SPL
+participant "Memory\n(clsSearchSpaceManager,\nclsLongTermMemoryHandler)" as MEM
+participant "DecisionUnit" as DU
+participant "ARSIN" as AG
+participant "Stone" as ST
+
+User -> SEL : choose scenario, "Start Scenario"
+SEL -> SM : start(scenario .properties)
+SM -> MAIN : create (non-graphical model)
+SCH -> MAIN : start()
+MAIN -> SPL : load scenario
+SPL -> MEM : create
+MEM --> SPL : memory
+SPL -> DU : create(memory)
+DU --> SPL : decisionunit
+SPL -> AG : create(decisionunit)
+AG -> SCH : register
+AG --> SPL : ARSIN
+SPL -> ST : create
+ST -> SCH : register
+ST --> SPL : Stone
+note over SPL : ... further entities
+
+loop every simulation step
+  SCH -> AG : update
+  SCH -> ST : update
+  SCH -> AG : sense
+  SCH -> ST : sense
+  SCH -> AG : process
+  SCH -> ST : process
+  SCH -> AG : execute (or "act")
+  SCH -> ST : execute (or "act")
+end
+note right
+  Each phase runs for all registered entities before the next phase
+  (fairness: all see the same world state). Only act/execute changes
+  the world (wiki Simulator_Structure).
+end note
+@enduml

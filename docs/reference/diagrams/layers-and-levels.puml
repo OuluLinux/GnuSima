@@ -1,0 +1,41 @@
+@startuml layers-and-levels
+' SiMA layered model and abstraction levels.
+' Sources (EXPLICIT): paper PDF p.80-82 / printed 62-64 (Fig 5.2-5.4);
+'   ARS v38 "Top-down level 1/2" pages and images ars_level_1.png, ars_level_2.png.
+' Direction of the Ego/Id/Super-Ego exchange: double arrows in ars_level_1.png.
+skinparam shadowing false
+set separator none
+skinparam componentStyle rectangle
+
+package "Layer 3: psyche (mental apparatus)\nimplemented in the simulator" as L3 {
+  package "Level 4 (= ARS 'Level 1'): second topographical model" as LV4 {
+    component "Id\n(green)" as ID
+    component "Ego\n(blue)" as EGO
+    component "Super-Ego\n(red)" as SE
+  }
+  note right of LV4
+    Level 5 = whole psyche: "keep the process operating as
+    efficiently as possible and regulate it appropriately".
+    Levels 3..1 refine Id/Ego/Super-Ego into tracks and functions
+    (Level 1 = the F-module model, see overview-functional-model-v38.puml).
+  end note
+}
+package "Layer 2: neurosymbolization\n(dummy pass-through in the simulator)" as L2 {
+  component "sub-unimodal / unimodal /\nmultimodal neurosymbols" as NS
+}
+package "Layer 1: neurons / hardware, sensors, actuators\n(dummy in the simulator)" as L1 {
+  component "Sensors" as SENS
+  component "Actuators" as ACT
+}
+rectangle "Agent body / world" as BODY
+
+BODY --> SENS : environmental data,\nbody data,\nhomeostatic data
+SENS --> NS : Interface 1
+NS --> EGO : Interface 2: symbols\n(environment, body)
+NS --> ID : Interface 2: drive symbols\n(homeostatic data)
+EGO <--> ID
+EGO <--> SE
+EGO --> NS : motor control
+NS --> ACT
+ACT --> BODY
+@enduml

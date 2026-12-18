@@ -1,0 +1,75 @@
+@startuml pa-decision-unit
+' Psychoanalytic decision unit (ARSi10/ARSi11 era).
+' Sources: wiki Complex / Psychoanalytically_Inspired_Decision_Unit; images
+' 9/94/Pa_uml.png and a/a6/Pa_example_uml.png. Names copied as printed, typos included
+' (clsBaseDecisioinUnit, clsPsychoAnalyses, clsBPsychicApparatus).
+' The shared aggregation "bus" in Pa_uml.png is ambiguous: the reading below is the most plausible one [?].
+skinparam shadowing false
+set separator none
+abstract class clsBaseDecisioinUnit
+class "alternative Decision Units" as Alt
+class clsPsychoAnalyses
+class clsProcessor
+class clsBPsychicApparatus
+class "F01 - F66" as Modules
+class clsBlockedContentStorage
+class clsShorttermMemory
+class clsKnowledgeBaseHandler
+clsBaseDecisioinUnit <|-- Alt
+clsBaseDecisioinUnit <|-- clsPsychoAnalyses
+clsPsychoAnalyses o-- clsProcessor
+clsPsychoAnalyses o-- clsBPsychicApparatus
+clsBPsychicApparatus o-- Modules
+clsBPsychicApparatus o-- clsBlockedContentStorage
+clsBPsychicApparatus o-- clsShorttermMemory
+clsBPsychicApparatus o-- clsKnowledgeBaseHandler
+
+abstract class ModuleBase
+class E40_NeurosymbolizationOfLibido
+class E41_Libidostasis
+class E43_SeparationIntoPartialSexualDrives
+class E45_LibidoDischarge
+class LibidoBuffer
+interface I1_8_recv
+interface I1_9_send
+interface I1_9_recv
+interface I1_10_send
+interface I1_10_recv
+interface I2_17_send
+interface I2_8_recv
+interface I2_16_send
+interface D1_1_send
+interface D1_1_recv
+interface D1_2_send
+interface D1_2_recv
+interface D1_3_send
+interface D1_3_recv
+interface D1_4_send
+interface D1_4_recv
+ModuleBase <|-- E40_NeurosymbolizationOfLibido
+ModuleBase <|-- E41_Libidostasis
+ModuleBase <|-- E43_SeparationIntoPartialSexualDrives
+ModuleBase <|-- E45_LibidoDischarge
+E40_NeurosymbolizationOfLibido ..|> I1_8_recv
+E40_NeurosymbolizationOfLibido ..|> I1_9_send
+E41_Libidostasis ..|> I1_9_recv
+E41_Libidostasis ..|> I1_10_send
+E41_Libidostasis ..|> D1_1_send
+E41_Libidostasis ..|> D1_2_recv
+E43_SeparationIntoPartialSexualDrives ..|> I1_10_recv
+E43_SeparationIntoPartialSexualDrives ..|> I2_17_send
+E45_LibidoDischarge ..|> I2_8_recv
+E45_LibidoDischarge ..|> I2_16_send
+E45_LibidoDischarge ..|> D1_3_send
+E45_LibidoDischarge ..|> D1_4_recv
+LibidoBuffer ..|> D1_1_recv
+LibidoBuffer ..|> D1_2_send
+LibidoBuffer ..|> D1_3_recv
+LibidoBuffer ..|> D1_4_send
+Modules ..> ModuleBase : "44 module classes derive\nfrom ModuleBase (wiki text)"
+note bottom of E40_NeurosymbolizationOfLibido
+  Wiki text: send_I1_9 in E40 calls recv_I1_9 of E41;
+  recv stores a deep copy until process();
+  the processor calls the modules in a fixed order (eleven groups).
+end note
+@enduml

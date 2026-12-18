@@ -1,0 +1,76 @@
+@startuml tracks-level3
+' Level-2/Level-3 tracks of the SiMA mental layer and the synchronous cycle.
+' Sources: ARS v38 images ars_level_2_loop.png and ars_level_3_loop.png (block names, EXPLICIT;
+' flow direction INFERRED from layout because the images have no arrows);
+' paper PDF p.90-94 / printed 72-76 (Fig 5.8-5.10, track list and synchronous cycle, EXPLICIT).
+skinparam shadowing false
+set separator none
+left to right direction
+
+rectangle "Body / World / Physics" as W #F5A65B
+package "Sensor inputs (orange)" {
+  rectangle "Sexual drives" as SD #F5A65B
+  rectangle "Self-preservation drives" as SPD #F5A65B
+  rectangle "Environment" as ENV #F5A65B
+  rectangle "Body" as BOD #F5A65B
+}
+package "Drive track / unconscious (green)" {
+  rectangle "Libido accumulation" as LA #9BD770
+  rectangle "Affects (drives)" as AF1 #9BD770
+  rectangle "Memory traces (drives)" as MT1 #9BD770
+  rectangle "Emersion (drives)" as EM1 #9BD770
+}
+package "Perception track / unconscious" {
+  rectangle "Memory traces (perception)" as MT2 #5B9BD5
+  rectangle "Emersion (perception)" as EM2 #9BD770
+  rectangle "Libido discharge" as LD #9BD770
+  rectangle "Affects (perception)" as AF2 #9BD770
+}
+rectangle "Super-Ego rules" as SER #E04040
+rectangle "Defense mechanisms" as DM #5B9BD5
+rectangle "Conversion to secondary process" as CSP #5B9BD5
+package "Selection of desire / conscious" {
+  rectangle "Selection of drive-wish" as SDW #5B9BD5
+  rectangle "Reality check (wish)" as RC1 #5B9BD5
+}
+package "Selection of action plan / conscious" {
+  rectangle "Composition of action plan" as CAP #5B9BD5
+  rectangle "Reality check (plan)" as RC2 #5B9BD5
+  rectangle "Motility control" as MC #5B9BD5
+}
+rectangle "Action" as ACT #F5A65B
+
+W --> SD
+W --> SPD
+W --> ENV
+W --> BOD
+SD --> LA
+LA --> AF1
+SPD --> AF1
+AF1 --> MT1
+MT1 --> EM1
+ENV --> MT2
+BOD --> MT2
+MT2 --> EM2
+EM2 --> LD
+LD --> AF2
+EM1 --> SER
+AF2 --> SER
+SER --> DM
+DM --> CSP
+CSP --> SDW
+SDW --> RC1
+RC1 --> CAP
+CAP --> RC2
+RC2 --> MC
+MC --> ACT
+ACT --> W
+CAP ..> MT2 : imagination track\n(non-chosen plans re-enter perception)
+
+note bottom of W
+  Synchronous cycle (paper Fig 5.10): every function is activated exactly
+  once per cycle, top-left to bottom-left; cycle frequency >= 10x the
+  speed of the controlled process; internal feedback (imagination track)
+  is flagged as a stability problem.
+end note
+@enduml

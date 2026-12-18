@@ -1,0 +1,58 @@
+@startuml eclipse-projects
+' Eclipse project dependencies. Source: image f/f8/Eclipse-projects.png (wiki Eclipse_projects, oldid 783).
+' Arrow = "uses"/depends on. Edges marked [?] are uncertain readings of dense curves.
+skinparam shadowing false
+set separator none
+package "Simulation (group)" as G0 #EEEEEE {
+  [Simulation]
+}
+package "World (group)" as G1 #F0E68C {
+  [Entities]
+  [EntityBase-Body-ARSIN]
+  [BodyEntityMasonInspectors]
+}
+package "DecisionUnit (group)" as G2 #C1E1C1 {
+  [DecisionUnits]
+  [ARSMemory]
+  [AlternativeDecisionUnits]
+}
+package "DecisionUnitInterface (group)" as G3 #B0C4DE {
+  [DecisionUnitInterface]
+}
+package "DecisionUnitMasonInspectors (group)" as G4 #F4A6A6 {
+  [DecisionUnitMasonInspectors]
+}
+package "MASON, MASONPhysics2D, ExtTools (group)" as G5 #D2B48C {
+  [Mason]
+}
+[GeneralTools]
+[DecisionUnitMasonInspectors] --> [DecisionUnitInterface]
+[DecisionUnitMasonInspectors] --> [DecisionUnits]
+[DecisionUnitMasonInspectors] --> [AlternativeDecisionUnits]
+[DecisionUnits] --> [DecisionUnitInterface]
+[ARSMemory] --> [DecisionUnits]
+[AlternativeDecisionUnits] --> [DecisionUnitInterface]
+[EntityBase-Body-ARSIN] --> [DecisionUnitInterface]
+[EntityBase-Body-ARSIN] --> [DecisionUnits]
+[EntityBase-Body-ARSIN] --> [ARSMemory]
+[EntityBase-Body-ARSIN] --> [AlternativeDecisionUnits]
+[BodyEntityMasonInspectors] --> [EntityBase-Body-ARSIN]
+[BodyEntityMasonInspectors] --> [Entities]
+[BodyEntityMasonInspectors] --> [Mason]
+[BodyEntityMasonInspectors] --> [DecisionUnitMasonInspectors]
+[BodyEntityMasonInspectors] ..> [DecisionUnitInterface] : [?]
+[Entities] --> [EntityBase-Body-ARSIN]
+[Entities] --> [AlternativeDecisionUnits]
+[Entities] ..> [DecisionUnitInterface] : [?]
+[Simulation] --> [Entities]
+[Simulation] --> [EntityBase-Body-ARSIN]
+[Simulation] --> [DecisionUnitInterface]
+[Simulation] --> [Mason]
+[Simulation] ..> [DecisionUnits] : [?]
+[Simulation] ..> [ARSMemory] : [?]
+[Simulation] ..> [AlternativeDecisionUnits] : [?]
+note bottom of [GeneralTools]
+  Many incoming arrows from all sides in the image:
+  used by (nearly) every project. Contains clsGetARSPath.
+end note
+@enduml

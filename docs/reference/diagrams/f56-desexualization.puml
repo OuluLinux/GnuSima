@@ -1,0 +1,26 @@
+@startuml f56-desexualization
+' F56 Desexualization/Neutralization. Sources: image e/e6/Desexualization.jpeg and the English
+' text of wiki "F56_–_Desexualization/Neutralization" (oldid 780). Phase numbers 1-3 as in the image.
+' Method names EXPLICIT; the image says divideIntensity() where the text says divideFreePsychicIntensity().
+skinparam shadowing false
+set separator none
+start
+:Drive tension (input list of drive meshes);
+partition "Phase 1" {
+  :convertDriveTensionToFreePsychicIntensity()\nreduce QoA of every drive mesh by\nmrIntensityReductionRate (sexual / self-preservation rates);
+}
+partition "Phase 2" {
+  :divideIntensity() / divideFreePsychicIntensity()\npriority = sum(module strength x intensity demand),\ndemand estimated from t-1 .. t-5;
+  :allocateIntensity() into DT3 Psychic Intensity Storage\n("Intensity to Allocate" -> Module 1..n);
+}
+partition "Phase 3" {
+  :checkConsumedIntensity()\nread intensity used in last iteration;
+  :generateLibido() with mrLibidoGenerationRate\n-> libido buffer (DT1) / F48;
+}
+stop
+note right
+  Per module (image attributes): Module Number, Module Strength,
+  Psychic Intensity Request, Consumed Psychic Intensity.
+  Modules report requests at t; division at t+1.
+end note
+@enduml

@@ -1,0 +1,129 @@
+@startuml paper-functional-model-2015
+' Functional model as described function-by-function in the 2015 paper (SciRe III eV005, Ch.7,
+' PDF p.120-162 / printed 102-144; Fig 5.13 "v38r_eng" on PDF p.101).
+' Edges come from each function's stated inputs/outputs. Where the text is inconsistent the edge
+' is marked [?] (see 11-evidence-gaps.md): F51/F26/F52 print their outputs as "I6.13";
+' the outputs used here (I6.7, I6.8, I6.9) are INFERRED from the consumers' inputs.
+skinparam shadowing false
+set separator none
+left to right direction
+hide stereotype
+skinparam rectangle<<body>> {
+  BackgroundColor #F5A65B
+}
+skinparam rectangle<<id>> {
+  BackgroundColor #9BD770
+}
+skinparam rectangle<<ego>> {
+  BackgroundColor #5B9BD5
+}
+skinparam rectangle<<se>> {
+  BackgroundColor #E04040
+}
+rectangle "Body / World" as W
+rectangle "F39 Seeking System\n(Libido Source)" as F39 <<body>>
+rectangle "F40 Neurosymbolization\nof Libido" as F40 <<body>>
+rectangle "F64 Partial Sexual Drives\n[DP15]" as F64 <<id>>
+rectangle "F1 Sensors Metabolism" as F1 <<body>>
+rectangle "F2 Neurosymbolization\nof Needs" as F2 <<body>>
+rectangle "F65 QoA for Self-\nPreservation Drives [DP16]" as F65 <<id>>
+rectangle "F48 Generation of\nDrive Components" as F48 <<id>>
+rectangle "F57 Generation of\nDrive Representatives" as F57 <<id>>
+rectangle "F49 Primal Repression\nfor Drive Wishes" as F49 <<id>>
+rectangle "F54 Emersion of\nBlocked Drive Content" as F54 <<id>>
+rectangle "F10 Sensors Environment" as F10 <<body>>
+rectangle "F11 Neurosymbolization\nEnvironment" as F11 <<body>>
+rectangle "F12 Sensors Body" as F12 <<body>>
+rectangle "F13 Neurosymbolization\nBody" as F13 <<body>>
+rectangle "F14 External Perception" as F14 <<ego>>
+rectangle "F46 Memory Traces\nfor Perception" as F46 <<ego>>
+rectangle "F37 Primal Repression\nfor Perception" as F37 <<id>>
+rectangle "F35 Emersion of\nBlocked Content" as F35 <<id>>
+rectangle "F45 Discharge of\nPsychic Intensity" as F45 <<id>>
+rectangle "F18 Composition of QoA\nfor Perception" as F18 <<id>>
+rectangle "F63 Composition\nof Emotions" as F63 <<id>>
+rectangle "F56 Desexualization/\nNeutralization" as F56 <<ego>>
+rectangle "F55 Super-Ego Proactive" as F55 <<se>>
+rectangle "F7 Super-Ego Reactive" as F7 <<se>>
+rectangle "F6 Defense Mechanisms\nfor Drive Wishes" as F6 <<ego>>
+rectangle "F19 Defense Mechanisms\nfor Perception" as F19 <<ego>>
+rectangle "F71 Composition of\nExtended Emotion" as F71 <<ego>>
+rectangle "F21 Transformation to SP\n(Perception)" as F21 <<ego>>
+rectangle "F20 Composition\nof Feelings [DP20]" as F20 <<ego>>
+rectangle "F8 Transformation to SP\n(Drive Wishes)" as F8 <<ego>>
+rectangle "F69 Extraction of\nPossible Goals" as F69 <<ego>>
+rectangle "F23 Focus of Attention" as F23 <<ego>>
+rectangle "F61 Localization" as F61 <<ego>>
+rectangle "F51 Reality Check\nWish Fulfilment" as F51 <<ego>>
+rectangle "F26 Decision Making" as F26 <<ego>>
+rectangle "F52 Generation of\nImaginary Actions" as F52 <<ego>>
+rectangle "F53 Reality Check\nAction Planning" as F53 <<ego>>
+rectangle "F29 Evaluation of\nImaginary Actions" as F29 <<ego>>
+rectangle "F47 Conversion to\nPrimary Process" as F47 <<ego>>
+rectangle "F30 Mobility Control\n(dummy)" as F30 <<ego>>
+rectangle "F31 Neurosymbolization\nAction Commands (dummy)" as F31 <<body>>
+rectangle "F67 Bodily Emotion\nReaction" as F67 <<body>>
+rectangle "F32 Actuators\nfor Muscles" as F32 <<body>>
+rectangle "F68 Actuators\nfor Glands" as F68 <<body>>
+
+W --> F39 : I0.1
+F39 --> F40 : I1.1
+F40 --> F64 : I2.1
+F64 --> F48 : I3.3
+W --> F1 : I0.2
+F1 --> F2 : I1.2
+F2 --> F65 : I2.2
+F65 --> F48 : I3.4
+F48 --> F57 : I4.1
+F57 --> F49 : I5.1
+F57 --> F14 : I5.1
+F49 --> F54 : I5.2
+F54 --> F56 : I5.3
+F54 --> F63 : I5.3
+F56 --> F55 : I5.4
+W --> F10 : I0.3
+F10 --> F11 : I1.3
+F11 --> F14 : I2.3
+W --> F12 : I0.4
+F12 --> F13 : I1.4
+F13 --> F14 : I2.4
+F14 --> F46 : I2.6
+F47 --> F46 : I5.19
+F46 --> F37 : I5.6
+F37 --> F35 : I5.7
+F35 --> F45 : I5.8
+F45 --> F18 : I5.9
+F18 --> F7 : I5.10
+F18 --> F63 : I5.10
+F63 --> F55 : I5.21 [?]
+F55 --> F6 : I5.5
+F55 --> F7 : I5.12
+F55 --> F19 : I5.14
+F7 --> F19 : I5.11
+F7 --> F6 : I5.13
+F6 --> F71 : I5.17
+F6 --> F8 : I5.18
+F19 --> F21 : I5.15
+F19 --> F71 : I5.16
+F71 --> F67 : I5.20
+F71 --> F20 : I5.21
+F21 --> F26 : I6.1 [?]
+F20 --> F69 : I6.2
+F8 --> F69 : I6.3
+F8 --> F26 : I6.3
+F69 --> F23 : I6.14
+F23 --> F61 : I6.13
+F61 --> F51 : I6.12
+F51 --> F26 : I6.7 [?]
+F26 --> F52 : I6.8 [?]
+F52 --> F53 : I6.9 [?]
+F53 --> F29 : I6.10
+F29 --> F47 : I6.11
+F29 --> F30 : I6.11
+F30 --> F31 : I2.5
+F31 --> F32 : I1.5
+F31 --> F68 : I1.5
+F67 --> W : I1.6, I1.8
+F32 --> W : I0.5
+F68 --> W : I0.5
+@enduml

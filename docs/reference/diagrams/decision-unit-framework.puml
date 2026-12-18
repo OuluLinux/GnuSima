@@ -1,0 +1,56 @@
+@startuml decision-unit-framework
+' Decision Unit framework. Source: wiki Decision_Unit_Framework (oldid 724) and Mind,
+' image 5/5f/Decisionunit_uml.png (EXPLICIT names; relation kinds read from the image,
+' agent-side composition vs DU-side aggregation is a routing interpretation [?]).
+skinparam shadowing false
+set separator none
+package "World (project)" as PW {
+  class "ARSIN Agent" as Agent
+}
+package "DUInterface (project)" as PDU {
+  interface DUInterface {
+    update()
+    process()
+  }
+  class SensorData
+  abstract class SensorExtern
+  abstract class SensorIntern
+  class Vision
+  class "Fast Messenger" as FastMessenger
+  class ActionCommands
+  abstract class Command
+  class Move
+  class Turn
+}
+package "DecisionUnit (project)" as PDec {
+  abstract class BaseDecisionUnit
+  class PsychoAnalysis
+  class BDI
+  class Subsumption
+}
+SensorData *-- SensorExtern
+SensorData *-- SensorIntern
+SensorExtern <|-- Vision
+SensorIntern <|-- FastMessenger
+ActionCommands *-- Command
+Command <|-- Move
+Command <|-- Turn
+Agent *-- DUInterface
+Agent *-- SensorData
+Agent *-- ActionCommands
+BaseDecisionUnit o-- SensorData
+BaseDecisionUnit o-- ActionCommands
+BaseDecisionUnit ..|> DUInterface
+BaseDecisionUnit <|-- PsychoAnalysis
+BaseDecisionUnit <|-- BDI
+BaseDecisionUnit <|-- Subsumption
+note bottom of DUInterface
+  "temporal firewall": sensor data written by the agent in the sense
+  phase; action list written at the end of the process phase and
+  executed by the agent in the execute phase (wiki text).
+end note
+note right of BDI
+  BDI via Jadex; Subsumption = Toda's Fungus-Eater (wiki text).
+  "..." further subclasses shown in the image.
+end note
+@enduml

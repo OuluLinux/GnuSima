@@ -1,0 +1,47 @@
+@startuml entity-hierarchy
+' Entity inheritance hierarchy. Source: image f/f3/Entity_inheritance_hierarchy_.png
+' (wiki Entity_Hierarchy, Simulator_Structure). Abstract classes = dark-red boxes in the legend.
+' "Wall vert" / "Wall hor" are printed without a cls prefix [?: subclasses or variants].
+skinparam shadowing false
+set separator none
+abstract class clsEntity
+abstract class clsMobile
+abstract class clsStationary
+abstract class clsAnimate
+abstract class clsInanimate
+abstract class clsAnimal
+clsEntity <|-- clsMobile
+clsEntity <|-- clsStationary
+clsMobile <|-- clsAnimate
+clsMobile <|-- clsInanimate
+clsAnimate <|-- clsAnimal
+clsAnimate <|-- clsARSIN
+clsAnimate <|-- clsRemotebot
+clsAnimate <|-- clsFungusEater
+clsAnimal <|-- clsHare
+clsAnimal <|-- clsLynx
+clsInanimate <|-- clsApple
+clsInanimate <|-- clsCan
+clsInanimate <|-- clsCarrot
+clsInanimate <|-- clsFungus
+clsInanimate <|-- clsPlant
+clsInanimate <|-- clsSchnitzel
+clsInanimate <|-- clsSelf
+clsInanimate <|-- clsSmartExcrement
+clsInanimate <|-- clsStone
+clsInanimate <|-- clsTomato
+clsInanimate <|-- clsUnrealHealth
+clsInanimate <|-- clsUraniumOre
+clsStationary <|-- clsRectangleStationary
+clsStationary <|-- clsBase
+clsStationary <|-- clsToilet
+clsStationary <|-- clsWallAxis
+clsWallAxis <|-- "Wall vert"
+clsWallAxis <|-- "Wall hor"
+note top of clsEntity
+  wiki Entity_Hierarchy: base of every object in ArsinWorld; holds a
+  MASON PhysicalObject2D. clsMobile: inventory; clsStationary:
+  structural_weight = DOUBLE.MAX_VALUE; clsAnimate: has a decision unit;
+  clsInanimate: "dead" objects.
+end note
+@enduml

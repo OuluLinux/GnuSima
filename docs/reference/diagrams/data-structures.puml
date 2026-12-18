@@ -1,0 +1,73 @@
+@startuml data-structures
+' Psychic data structures (implementation view). Source: image 7/7b/Datastructures.jpg
+' (wiki Datenstrukturen). Field names and spellings copied as printed (mrCathegoryPhalic etc.).
+skinparam shadowing false
+set separator none
+abstract class clsDataStructurePA {
+  # moDS_ID : int
+  # moDataStructureType : eDataType
+  # moContentType : string
+}
+abstract class clsPrimaryDataStructure
+abstract class clsPhysicalRepresentation
+abstract class clsPhysicalStructureComposition {
+  # moExternalAssociatedContent : ArrayList<clsAssociation>
+  # moAssociatedContent : ArrayList<clsAssociation>
+}
+class clsThingPresentation {
+  - moContent : object
+}
+class clsThingPresentationMesh {
+  - moContent : string
+}
+abstract class clsHomeostaticRepresentation
+class clsDriveMesh {
+  - moContent : string
+  - mrPleasure : double
+  - mrCathegoryAnal : double
+  - mrCathegoryGenital : double
+  - mrCathegoryOral : double
+  - mrCathegoryPhalic : double
+}
+abstract class clsAssociation {
+  # mrWeight : double
+  # moAssociationElementA : clsDataStructurePA
+  # moAssociationElementB : clsDataStructurePA
+}
+class clsAssociationAttribute
+class clsAssociationPrimary
+class clsAssociationSecondary {
+  - moPredicate : string
+}
+class clsAssociationTime
+class clsAssociationDriveMesh
+class clsAssociationWordPresentation
+abstract class clsSecondaryDataStructure {
+  # moContent : string
+}
+class clsWordPresentation
+abstract class clsLogicalStructureComposition {
+  # moInternalAssociatedContent : ArrayList<clsAssociation>
+  # moExternalAssociatedContent : ArrayList<clsAssociation>
+}
+class clsWordPresentationMesh
+
+clsDataStructurePA <|-- clsPrimaryDataStructure
+clsPrimaryDataStructure <|-- clsPhysicalRepresentation
+clsPhysicalRepresentation <|-- clsPhysicalStructureComposition
+clsPhysicalRepresentation <|-- clsThingPresentation
+clsPhysicalStructureComposition <|-- clsThingPresentationMesh
+clsPrimaryDataStructure <|-- clsHomeostaticRepresentation
+clsHomeostaticRepresentation <|-- clsDriveMesh
+clsDataStructurePA <|-- clsAssociation
+clsAssociation <|-- clsAssociationAttribute
+clsAssociation <|-- clsAssociationPrimary
+clsAssociation <|-- clsAssociationSecondary
+clsAssociation <|-- clsAssociationTime
+clsAssociation <|-- clsAssociationDriveMesh
+clsAssociation <|-- clsAssociationWordPresentation
+clsDataStructurePA <|-- clsSecondaryDataStructure
+clsSecondaryDataStructure <|-- clsWordPresentation
+clsSecondaryDataStructure <|-- clsLogicalStructureComposition
+clsLogicalStructureComposition <|-- clsWordPresentationMesh
+@enduml

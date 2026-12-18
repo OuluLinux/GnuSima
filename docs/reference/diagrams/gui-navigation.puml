@@ -1,0 +1,51 @@
+@startuml gui-navigation
+' GUI navigation of the ARSIN simulator ("ARSini World V1.3").
+' Sources: wiki Scenario_Selector_GUI, Simulator_GUI, Inspektoren, Brain_Inspector, Parameter_Concept,
+' Welcome, First_steps_in_the_simulator and their screenshots. Transitions EXPLICIT unless marked [I].
+skinparam shadowing false
+set separator none
+hide empty description
+[*] --> ScenarioSelector : run sim.ScenarioSelector
+[*] --> SimWindows : run sim.SimulatorMain\n-config <file> [-autostart true]
+state "ARS Scenario Selector" as ScenarioSelector
+state "Scenario editor\n(properties tree)" as Editor
+state "Adaptor window\n(entity counts)" as Adaptor
+ScenarioSelector --> Editor : Edit
+Editor --> ScenarioSelector : close [I]
+ScenarioSelector --> Adaptor : Start Scenario\n[adaptor checked]
+Adaptor --> SimWindows : confirm [I]
+ScenarioSelector --> SimWindows : Start Scenario\n(selector closes)
+ScenarioSelector --> [*] : Exit
+
+state SimWindows as "Simulator (two windows)" {
+  state "Display2D\n'ARSini V1.3 ARSini World'" as Display
+  state "Console 'ARSini World V1.3'" as Console {
+    state "About" as TAbout
+    state "Console" as TConsole
+    state "Displays" as TDisplays
+    state "Inspectors" as TInspectors
+    state "Model" as TModel
+    state "Eventlog" as TEventlog
+  }
+  Display --> TInspectors : double-click agent
+}
+state "Entity Inspector" as EntityInsp
+state "Body Inspector\n(internal systems, stomach,\nhomeostasis, drives charts)" as BodyInsp
+state "Brain Inspector\n'<ID> - ARSIN - Brain Inspector'" as Brain {
+  state "PA-Modules" as PAM
+  state "PA-Memory" as PAMem
+  state "Data Logger" as DL
+  state "ARSin Overview" as AO
+  state "Planning Overview" as PO
+  state "personality parameter" as PP
+}
+state "ARSin Overview" as Overview
+state "Debug Action" as Debug
+state "Module inspector 'ModuleFnn'\n(State, Desc, Time Chart, Interface Data,\nrcv Ia_b, snd Ia_b, Input vs. Output)" as ModInsp
+TInspectors --> EntityInsp : Entity Details...
+TInspectors --> BodyInsp : Body Details...
+TInspectors --> Brain : Brain Details...
+TInspectors --> Overview : ARSin Overview
+TInspectors --> Debug : Debug Action
+PAM --> ModInsp : double-click module\n(ALT+double-click: new window)
+@enduml
