@@ -1,7 +1,8 @@
-description "SiMA Memory: Long-term memory (JSON), STM, environmental image, cyclic stores DT1-DT3\377";
+description "SiMA memory: long-term (JSON), short-term, environmental image, cyclic stores DT1-DT3\377";
 
 uses
-	Core;
+	Core,
+	Sima/Data;
 
 file
 	Memory.h,

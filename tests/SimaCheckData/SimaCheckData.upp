@@ -1,0 +1,11 @@
+description "Checks for Sima/Data: data structures, associations, validation and JSON round trip\377";
+
+uses
+	Core,
+	Sima/Data;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "";

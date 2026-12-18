@@ -1,0 +1,11 @@
+description "Checks for Sima/Props: .properties parsing, writing and personality parameters\377";
+
+uses
+	Core,
+	Sima/Props;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "";

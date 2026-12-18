@@ -1,0 +1,12 @@
+description "Checks for Sima/Memory: long-term search and spread activation, short-term memory, cyclic stores\377";
+
+uses
+	Core,
+	Sima/Data,
+	Sima/Memory;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "";
