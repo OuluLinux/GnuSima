@@ -136,6 +136,15 @@ bool DataStructureFromValue(const Value& v, DataStructure& d)
 
 }
 
+String DataStructureDisplay(const DataStructure& d)
+{
+	if(d.type == DataType::DriveMesh)
+		return Format("|DM::QoA=%s:DComponent=%s:PartialID=%s:Organ=%s:Orifice=%s",
+		              FormatDoubleFix(d.qoa, 5), DComponentName(d.component), PartialDriveName(d.partial),
+		              OrganName(d.organ), OrificeName(d.orifice));
+	return Format("::%s::%d:PHANTASYFLAG:%s", DataTypeName(d.type), d.id, d.phantasy ? "TRUE" : "FALSE");
+}
+
 int DataStructureStore::Add(DataStructure ds)
 {
 	if(ds.id < 0)

@@ -125,6 +125,18 @@ static void TestLongTermFile()
 	TCHECK(!other.LoadFile(path));
 }
 
+static void TestSeedMemory(const String& path)
+{
+	LongTermMemory ltm;
+	TCHECK(ltm.LoadFile(path));
+	TCHECK(ltm.Store().GetCount() == 8);
+	TCHECK(ltm.Store().Validate().IsEmpty());
+	TCHECK(ltm.FindByContent(DataType::ThingPresentationMesh, "SCHNITZEL").GetCount() == 1);
+	// Adam reaches Bodo and the hunger drive through the seeded associations
+	VectorMap<int, double> act = ltm.SpreadActivation(1, 1.0, 0.5, 0.05);
+	TCHECK(act.Find(2) >= 0 && act.Find(8) >= 0);
+}
+
 CONSOLE_APP_MAIN
 {
 	TestContentSearch();
@@ -134,6 +146,8 @@ CONSOLE_APP_MAIN
 	TestShortTerm();
 	TestCyclicStore();
 	TestLongTermFile();
+	String seed = CommandLine().GetCount() > 0 ? String(CommandLine()[0]) : String("config/memories/uc1-seed.json");
+	TestSeedMemory(seed);
 	if(failures) {
 		Cerr() << failures << " check(s) failed\n";
 		SetExitCode(1);

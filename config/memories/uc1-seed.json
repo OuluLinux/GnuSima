@@ -1,0 +1,204 @@
+{
+  "nextId": 9,
+  "items": [
+    {
+      "id": 1,
+      "type": "TPM",
+      "content": "ADAM",
+      "qoa": 0,
+      "component": "UNDEFINED",
+      "partial": "UNDEFINED",
+      "organ": "NONE",
+      "orifice": "NONE",
+      "phantasy": false,
+      "associations": [
+        {
+          "target": 2,
+          "targetType": "TPM",
+          "type": "IMAGE",
+          "identifier": "Bodo",
+          "weight": 1.0,
+          "directed": false
+        },
+        {
+          "target": 3,
+          "targetType": "TPM",
+          "type": "IMAGE",
+          "identifier": "Schnitzel",
+          "weight": 1.0,
+          "directed": false
+        },
+        {
+          "target": 8,
+          "targetType": "DM",
+          "type": "DRIVE",
+          "identifier": "stomach",
+          "weight": 1.0,
+          "directed": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "TPM",
+      "content": "BODO",
+      "qoa": 0,
+      "component": "UNDEFINED",
+      "partial": "UNDEFINED",
+      "organ": "NONE",
+      "orifice": "NONE",
+      "phantasy": false,
+      "associations": [
+        {
+          "target": 1,
+          "targetType": "TPM",
+          "type": "IMAGE",
+          "identifier": "Adam",
+          "weight": 1.0,
+          "directed": false
+        },
+        {
+          "target": 5,
+          "targetType": "WP",
+          "type": "NAME",
+          "identifier": "BODO",
+          "weight": 1.0,
+          "directed": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "TPM",
+      "content": "SCHNITZEL",
+      "qoa": 0,
+      "component": "UNDEFINED",
+      "partial": "UNDEFINED",
+      "organ": "NONE",
+      "orifice": "NONE",
+      "phantasy": false,
+      "associations": [
+        {
+          "target": 1,
+          "targetType": "TPM",
+          "type": "IMAGE",
+          "identifier": "Adam",
+          "weight": 1.0,
+          "directed": false
+        },
+        {
+          "target": 4,
+          "targetType": "WP",
+          "type": "NAME",
+          "identifier": "SCHNITZEL",
+          "weight": 1.0,
+          "directed": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "WP",
+      "content": "SCHNITZEL",
+      "qoa": 0,
+      "component": "UNDEFINED",
+      "partial": "UNDEFINED",
+      "organ": "NONE",
+      "orifice": "NONE",
+      "phantasy": false,
+      "associations": [
+        {
+          "target": 3,
+          "targetType": "TPM",
+          "type": "NAME",
+          "identifier": "SCHNITZEL",
+          "weight": 1.0,
+          "directed": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "WP",
+      "content": "BODO",
+      "qoa": 0,
+      "component": "UNDEFINED",
+      "partial": "UNDEFINED",
+      "organ": "NONE",
+      "orifice": "NONE",
+      "phantasy": false,
+      "associations": [
+        {
+          "target": 2,
+          "targetType": "TPM",
+          "type": "NAME",
+          "identifier": "BODO",
+          "weight": 1.0,
+          "directed": false
+        },
+        {
+          "target": 7,
+          "targetType": "WP",
+          "type": "isA",
+          "identifier": "",
+          "weight": 1.0,
+          "directed": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "WP",
+      "content": "EAT",
+      "qoa": 0,
+      "component": "UNDEFINED",
+      "partial": "UNDEFINED",
+      "organ": "NONE",
+      "orifice": "NONE",
+      "phantasy": false,
+      "associations": [
+        {
+          "target": 4,
+          "targetType": "WP",
+          "type": "hasObject",
+          "identifier": "",
+          "weight": 1.0,
+          "directed": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "WP",
+      "content": "OLDER_BROTHER",
+      "qoa": 0,
+      "component": "UNDEFINED",
+      "partial": "UNDEFINED",
+      "organ": "NONE",
+      "orifice": "NONE",
+      "phantasy": false,
+      "associations": []
+    },
+    {
+      "id": 8,
+      "type": "DM",
+      "content": "",
+      "qoa": 0.6,
+      "component": "AGGRESSIVE",
+      "partial": "UNDEFINED",
+      "organ": "STOMACH",
+      "orifice": "ORAL_MUCOSA",
+      "phantasy": false,
+      "associations": [
+        {
+          "target": 1,
+          "targetType": "TPM",
+          "type": "DRIVE",
+          "identifier": "stomach",
+          "weight": 1.0,
+          "directed": false
+        }
+      ]
+    }
+  ]
+}

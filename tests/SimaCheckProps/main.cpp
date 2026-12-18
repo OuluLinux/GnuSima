@@ -113,6 +113,38 @@ static void TestPersonalityParameters()
 	TCHECK(!out.Has("F03.HOMEOSTASIS_RECTUM.description"));
 }
 
+static void TestTutorialScenario()
+{
+	// Excerpt of tutorial.properties (docs/reference/07-simulator-platform.md, section 3.2).
+	const char* text =
+		"#Sun Jul 26 15:07:41 CEST 2009\n"
+		"entitygroups.0.groupentitytype=ARSIN\n"
+		"entitygroups.0.groupdecisionunittype=PA\n"
+		"entitygroups.0.numentities=1\n"
+		"entitygroups.0.positions.0.pos_angle=0\n"
+		"entitygroups.0.positions.0.pos_x=100\n"
+		"entitygroups.0.positions.0.pos_y=100\n"
+		"entitygroups.0.positions.positiontype=LIST\n"
+		"entitygroups.0.overwriteentitydefaults.immortal=TRUE\n"
+		"loader_type=SIMPLE_PROPERTY_LOADER\n"
+		"loader_version=3\n"
+		"field_height=200.0\n"
+		"field_width=200.0\n"
+		"worldboundarywalls=true\n"
+		"entitygroups.numentitygroups=1\n";
+	Properties p;
+	TCHECK(p.Load(text));
+	TCHECK(p.GetString("entitygroups.0.groupentitytype") == "ARSIN");
+	TCHECK(p.GetInt("entitygroups.0.positions.0.pos_x", 0) == 100);
+	TCHECK(p.GetDouble("field_width", 0) == 200.0);
+	TCHECK(p.GetBool("worldboundarywalls", false));
+	TCHECK(p.GetBool("entitygroups.0.overwriteentitydefaults.immortal", false));
+	TCHECK(p.Keys("entitygroups.0.positions.").GetCount() == 4);
+	Properties q;
+	TCHECK(q.Load(p.Save()));
+	TCHECK(q.Save() == p.Save());
+}
+
 CONSOLE_APP_MAIN
 {
 	TestParseBasics();
@@ -122,6 +154,7 @@ CONSOLE_APP_MAIN
 	TestRoundTrip();
 	TestMergeAndRemove();
 	TestPersonalityParameters();
+	TestTutorialScenario();
 	if(failures) {
 		Cerr() << failures << " check(s) failed\n";
 		SetExitCode(1);

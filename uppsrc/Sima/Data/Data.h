@@ -52,6 +52,11 @@ struct DataStructure : Moveable<DataStructure> {
 	Vector<Association> associations;
 };
 
+// Runtime display string (docs 05 section 2.1). Drive meshes print like
+// "|DM::QoA=0.32772:DComponent=AGGRESSIVE:PartialID=UNDEFINED:Organ=STOMACH:Orifice=ORAL_MUCOSA";
+// other types print "::<TYPE>::<id>:PHANTASYFLAG:<TRUE|FALSE>".
+String DataStructureDisplay(const DataStructure& d);
+
 // Basic emotion: four scalars in 0..1 (paper section 6.2 of the concept document).
 struct BasicEmotion : Moveable<BasicEmotion> {
 	double aggregateQoa = 0;                // aggregation of all QoA

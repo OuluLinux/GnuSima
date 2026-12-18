@@ -124,6 +124,19 @@ static void TestNames()
 	TCHECK(String(OrificeName(Orifice::RectalMucosa)) == "RECTAL_MUCOSA");
 }
 
+static void TestDisplayString()
+{
+	DataStructure dm = Dm(DComponent::Aggressive, Organ::Stomach, 0.32772);
+	dm.orifice = Orifice::OralMucosa;
+	TCHECK(DataStructureDisplay(dm) ==
+	       "|DM::QoA=0.32772:DComponent=AGGRESSIVE:PartialID=UNDEFINED:Organ=STOMACH:Orifice=ORAL_MUCOSA");
+	DataStructure wp;
+	wp.type = DataType::WordPresentation;
+	wp.id = 7;
+	wp.phantasy = true;
+	TCHECK(DataStructureDisplay(wp) == "::WP::7:PHANTASYFLAG:TRUE");
+}
+
 CONSOLE_APP_MAIN
 {
 	TestAddFindRemove();
@@ -131,6 +144,7 @@ CONSOLE_APP_MAIN
 	TestValidate();
 	TestJsonRoundTrip();
 	TestNames();
+	TestDisplayString();
 	if(failures) {
 		Cerr() << failures << " check(s) failed\n";
 		SetExitCode(1);
