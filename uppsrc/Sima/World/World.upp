@@ -1,0 +1,8 @@
+description "SiMA World: Simulator world, entities, bodies, sensors, actions, scheduler, DU interface\377";
+
+uses
+	Core;
+
+file
+	World.h,
+	World.cpp;

@@ -1,0 +1,17 @@
+description "GnuSima headless runner: scenarios, steps, dumps and logs\377";
+
+uses
+	Core,
+	Sima/Props,
+	Sima/Data,
+	Sima/Memory,
+	Sima/Psy,
+	Sima/World,
+	Sima/Scenario,
+	Sima/Inspect;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "";

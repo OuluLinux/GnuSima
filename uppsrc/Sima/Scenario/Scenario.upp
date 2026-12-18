@@ -1,0 +1,8 @@
+description "SiMA Scenario: Scenario loader and entity factory\377";
+
+uses
+	Core;
+
+file
+	Scenario.h,
+	Scenario.cpp;

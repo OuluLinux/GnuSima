@@ -1,0 +1,18 @@
+description "GnuSima application: Scenario Selector, World display, Console and inspectors (GUI and TUI)\377";
+
+uses
+	CtrlLib,
+	Sima/Props,
+	Sima/Data,
+	Sima/Memory,
+	Sima/Psy,
+	Sima/World,
+	Sima/Scenario,
+	Sima/Inspect;
+
+file
+	main.cpp;
+
+mainconfig
+	"GUI" = "GUI",
+	"TUI" = "GUI TUI";

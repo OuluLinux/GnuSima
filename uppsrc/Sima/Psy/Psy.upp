@@ -1,0 +1,8 @@
+description "SiMA Psy: Psychic apparatus: module base, interfaces, registry, processor, F-modules\377";
+
+uses
+	Core;
+
+file
+	Psy.h,
+	Psy.cpp;

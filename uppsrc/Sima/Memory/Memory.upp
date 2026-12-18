@@ -1,0 +1,8 @@
+description "SiMA Memory: Long-term memory (JSON), STM, environmental image, cyclic stores DT1-DT3\377";
+
+uses
+	Core;
+
+file
+	Memory.h,
+	Memory.cpp;

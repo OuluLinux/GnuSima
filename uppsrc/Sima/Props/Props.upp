@@ -1,0 +1,8 @@
+description "SiMA Props: .properties reader/writer and scenario/personality files\377";
+
+uses
+	Core;
+
+file
+	Props.h,
+	Props.cpp;

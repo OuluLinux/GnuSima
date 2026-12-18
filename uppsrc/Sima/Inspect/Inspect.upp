@@ -1,0 +1,8 @@
+description "SiMA Inspect: Inspector models shared by GUI and TUI\377";
+
+uses
+	Core;
+
+file
+	Inspect.h,
+	Inspect.cpp;

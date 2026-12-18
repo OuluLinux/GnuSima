@@ -1,0 +1,8 @@
+description "SiMA Data: Core data structures TP TPM DM WP WPM associations acts goals\377";
+
+uses
+	Core;
+
+file
+	Data.h,
+	Data.cpp;
