@@ -1,0 +1,11 @@
+description "Checks for Sima/World: angles, boundaries, scheduler phase order, determinism\377";
+
+uses
+	Core,
+	Sima/World;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "";

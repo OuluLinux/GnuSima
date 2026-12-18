@@ -1,4 +1,4 @@
-description "SiMA World: Simulator world, entities, bodies, sensors, actions, scheduler, DU interface\377";
+description "SiMA world: 2D field, entities, scheduler, deterministic random\377";
 
 uses
 	Core;
