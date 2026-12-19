@@ -181,4 +181,41 @@ bool BuildScenario(const Scenario& s, World& w, const BuildOptions& o, Vector<St
 	return true;
 }
 
+
+Vector<ScenarioEntry> ListScenarios(const String& dir)
+{
+	Vector<ScenarioEntry> r;
+	Vector<String> files;
+	FindFile ff(AppendFileName(dir, "*.properties"));
+	while(ff) {
+		if(ff.IsFile()) files.Add(ff.GetName());
+		ff.Next();
+	}
+	Sort(files);
+	for(const String& name : files) {
+		ScenarioEntry e;
+		e.file = AppendFileName(dir, name);
+		Scenario s;
+		BuildOptions options;
+		options.root = "";
+		if(LoadScenarioFile(e.file, options, s, e.error)) {
+			e.ok = true;
+			e.title = s.title;
+			e.shortDescription = s.shortDescription;
+			e.description = s.description;
+			e.image = s.image;
+			e.fieldWidth = s.fieldWidth;
+			e.fieldHeight = s.fieldHeight;
+		}
+		r.Add(pick(e));
+	}
+	return r;
+}
+
+String ScenarioImagePath(const String& root, const String& image)
+{
+	if(image.IsEmpty()) return String();
+	return AppendFileName(AppendFileName(root, "config/images"), image);
+}
+
 }

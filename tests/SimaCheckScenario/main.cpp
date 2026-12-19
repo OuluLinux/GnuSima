@@ -115,6 +115,30 @@ CONSOLE_APP_MAIN
 		TCHECK(warnings.GetCount() == 1);
 	}
 
+	// The selector's list: every scenario file, sorted; a bad file is listed with its error.
+	{
+		Vector<ScenarioEntry> list = ListScenarios(AppendFileName(root, "config/scenarios"));
+		TCHECK(list.GetCount() >= 2);
+		bool tutorial = false, uc1 = false;
+		for(const ScenarioEntry& e : list) {
+			TCHECK(e.ok);
+			tutorial = tutorial || e.file.EndsWith("tutorial.properties");
+			uc1 = uc1 || e.file.EndsWith("uc1.properties");
+		}
+		TCHECK(tutorial && uc1);
+		for(int i = 1; i < list.GetCount(); i++)
+			TCHECK(list[i - 1].file < list[i].file);
+
+		String bad = AppendFileName(GetTempDirectory(), "claude-bad-scenario-dir");
+		RealizeDirectory(bad);
+		SaveFile(AppendFileName(bad, "broken.properties"), "loader_type=OTHER\n");
+		Vector<ScenarioEntry> badList = ListScenarios(bad);
+		TCHECK(badList.GetCount() == 1);
+		TCHECK(badList.GetCount() == 1 && !badList[0].ok && badList[0].error.GetCount() > 0);
+		DeleteFile(AppendFileName(bad, "broken.properties"));
+		DeleteFolderDeep(bad);
+	}
+
 	if(failures) {
 		Cerr() << failures << " check(s) failed\n";
 		SetExitCode(1);

@@ -11,7 +11,9 @@ uses
 	Sima/Inspect;
 
 file
-	main.cpp;
+	main.cpp,
+	ScenarioSelector.h,
+	ScenarioSelector.cpp;
 
 mainconfig
 	"GUI" = "GUI",

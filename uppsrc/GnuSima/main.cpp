@@ -1,18 +1,20 @@
-#include <CtrlLib/CtrlLib.h>
+#include "ScenarioSelector.h"
 
 using namespace Upp;
 
-// Skeleton: an empty window. The replica windows (docs/reference/08-gui-reference.md)
-// are added in phase gui-replica.
+// GnuSima application. -path DIR sets the directory that holds config/ (default: the
+// current directory). The GUI and TUI builds share these sources.
 
 #ifdef flagMAIN
 GUI_APP_MAIN
 {
-	TopWindow win;
-	win.Title("GnuSima").Sizeable().SetRect(0, 0, 640, 480);
-	Label l;
-	l.SetLabel("GnuSima skeleton: no simulation yet");
-	win.Add(l.HSizePos(8, 8).VSizePos(8, 8));
-	win.Run();
+	String root;
+	const Vector<String>& args = CommandLine();
+	for(int i = 0; i + 1 < args.GetCount(); i++)
+		if(args[i] == "-path") root = args[i + 1];
+	if(root.IsEmpty()) root = GetCurrentDirectory();
+
+	GnuSima::ScenarioSelector selector(root);
+	selector.Run();
 }
 #endif

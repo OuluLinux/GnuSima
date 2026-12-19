@@ -60,6 +60,23 @@ bool LoadScenarioFile(const String& path, const BuildOptions& o, Scenario& s, St
 
 String ResolvePath(const String& root, const String& path);
 
+// One scenario file as the selector lists it (docs 08 section 2). A file that does not
+// parse is listed with ok = false and its error, so it is never silently dropped.
+struct ScenarioEntry : Moveable<ScenarioEntry> {
+	String file;                          // path as found (dir joined with the file name)
+	String title, shortDescription, description, image;
+	double fieldWidth = 0, fieldHeight = 0;
+	bool ok = false;
+	String error;
+};
+
+// All *.properties files of dir, sorted by file name. The documented list order is
+// not alphabetical (08 section 2 [I]); the sorted order here is a design choice.
+Vector<ScenarioEntry> ListScenarios(const String& dir);
+
+// Where a scenario's image lives: <root>/config/images/<image> (08 section 2 [E]).
+String ScenarioImagePath(const String& root, const String& image);
+
 }
 
 #endif
