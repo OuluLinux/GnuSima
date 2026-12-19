@@ -36,10 +36,18 @@ public:
 
 	Sima::World& GetWorld() { return *world; }
 
+	// Scale: pixels per world unit (08 section 4.1 "Scale:"). Skip: steps per redraw
+	// (08 section 4.1 "Skip:"); the control window will use it when the simulation runs.
+	int GetScale() const { return (int)scaleEd.GetData(); }
+	int GetSkip() const { return (int)skipEd.GetData(); }
+
 private:
 	virtual void Layout() override;
+	void OnScale();
 
 	One<Sima::World> world;
+	Label scaleLabel, skipLabel;
+	EditIntSpin scaleEd, skipEd;
 	WorldField field;
 	ScrollBars sb;
 };

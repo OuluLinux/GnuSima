@@ -37,6 +37,8 @@ void WorldField::Paint(Draw& w)
 	w.Offset(-offset.x, -offset.y);
 
 	Size fs = FieldSize();
+	// Nothing outside the world square is drawn (vision arcs may reach past the edge).
+	w.Clip(0, 0, fs.cx, fs.cy);
 	w.DrawRect(0, 0, fs.cx, fs.cy, Color(245, 245, 240));
 
 	// Boundary: a thick brick-coloured frame for walls, a thin grey line for the torus.
@@ -64,15 +66,15 @@ void WorldField::Paint(Draw& w)
 		Color blue(64, 96, 255);
 		for(int r = 1; r <= 3; r++) {
 			double rad = p.visionRange * r / 3.0;
-			Vector<Point> pts;
-			pts.Add(ToScreen(scale, a->position));
+			// Segments, not DrawPolyline: polylines are not clipped to the field.
 			const int steps = 24;
-			for(int s = 0; s <= steps; s++) {
+			Point prev = ToScreen(scale, a->position + Sima::Vec2(cos(a->angle - half), sin(a->angle - half)) * rad);
+			for(int s = 1; s <= steps; s++) {
 				double t = a->angle - half + 2 * half * s / steps;
-				pts.Add(ToScreen(scale, a->position + Sima::Vec2(cos(t), sin(t)) * rad));
+				Point p = ToScreen(scale, a->position + Sima::Vec2(cos(t), sin(t)) * rad);
+				w.DrawLine(prev, p, 1, blue);
+				prev = p;
 			}
-			pts.Add(ToScreen(scale, a->position));
-			w.DrawPolyline(pts.Begin(), pts.GetCount(), 1, blue);
 		}
 		for(int s = 0; s <= 3; s++) {
 			double t = a->angle - half + 2 * half * s / 3.0;
@@ -102,6 +104,8 @@ void WorldField::Paint(Draw& w)
 			w.DrawEllipse(c.x - r, c.y - r, 2 * r, 2 * r, col, 1, Black());
 		}
 	}
+	w.End();  // clip
+	w.End();  // offset
 }
 
 WorldWindow::WorldWindow(One<Sima::World> w)
@@ -111,12 +115,31 @@ WorldWindow::WorldWindow(One<Sima::World> w)
 	Sizeable().Zoomable();
 	SetRect(0, 0, 500, 700);
 
+	scaleLabel.SetLabel("Scale:");
+	skipLabel.SetLabel("Skip:");
+	scaleEd.MinMax(1, 20);
+	skipEd.MinMax(1, 1000);
+	scaleEd <<= 2;
+	skipEd <<= 1;
+	scaleEd.WhenAction = [=] { OnScale(); };
+
 	field.SetWorld(world.Get());
+	field.SetScale(2);
 	AddFrame(sb);
-	Add(field.SizePos());
+	Add(scaleLabel.LeftPos(4, 44).TopPos(4, 20));
+	Add(scaleEd.LeftPos(50, 60).TopPos(2, 24));
+	Add(skipLabel.LeftPos(124, 40).TopPos(4, 20));
+	Add(skipEd.LeftPos(164, 60).TopPos(2, 24));
+	Add(field.HSizePos().VSizePos(30, 0));
 	sb.WhenScroll = [=] {
 		field.SetOffset(Point(sb.x.Get(), sb.y.Get()));
 	};
+}
+
+void WorldWindow::OnScale()
+{
+	field.SetScale((double)GetScale());
+	Layout();
 }
 
 void WorldWindow::Layout()

@@ -144,19 +144,20 @@ void ScenarioSelector::OnStart()
 		PromptOK("The scenario cannot be loaded:&" + error);
 		return;
 	}
-	Sima::World world(s.fieldWidth, s.fieldHeight, 1);
-	world.SetWalls(s.walls);
+	One<Sima::World> built = MakeOne<Sima::World>(s.fieldWidth, s.fieldHeight, 1);
+	built->SetWalls(s.walls);
 	Vector<String> warnings;
-	if(!Sima::BuildScenario(s, world, options, warnings, error)) {
+	if(!Sima::BuildScenario(s, *built, options, warnings, error)) {
 		PromptOK("The scenario cannot be built:&" + error);
 		return;
 	}
 	started = e.file;
-	String text = Format("Scenario \"%s\" loaded: %d entities.", s.title, world.GetCount());
-	for(const String& w : warnings) text << "&" << w;
-	if(adaptor.Get()) text << "&The adaptor window is not implemented yet (08 section 2 [U]).";
-	if(!autostart.Get()) text << "&autostart is off: the simulator windows will wait for a start (08 section 2 [E]).";
-	PromptOK(text);
+	world = pick(built);
+	if(warnings.GetCount()) {
+		String text = "Scenario \"" + s.title + "\" loaded with warnings:";
+		for(const String& w : warnings) text << "&" << w;
+		PromptOK(text);
+	}
 	Close();
 }
 

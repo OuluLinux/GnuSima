@@ -31,6 +31,11 @@ public:
 	// File of the scenario that Start Scenario last accepted (empty if none).
 	const String& GetStarted() const { return started; }
 
+	// The world built by Start Scenario; empty until a scenario is started. The caller
+	// takes ownership (main opens the world display window with it).
+	bool HasWorld() const { return !world.IsEmpty(); }
+	One<Sima::World> TakeWorld() { return pick(world); }
+
 private:
 	void Fill();
 	void OnSelect();
@@ -41,6 +46,7 @@ private:
 	String root;
 	Vector<Sima::ScenarioEntry> entries;
 	String started;
+	One<Sima::World> world;
 
 	ArrayCtrl list;
 	Label scenarioGroup, descGroup;
