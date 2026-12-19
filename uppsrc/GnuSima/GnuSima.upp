@@ -13,7 +13,9 @@ uses
 file
 	main.cpp,
 	ScenarioSelector.h,
-	ScenarioSelector.cpp;
+	ScenarioSelector.cpp,
+	WorldWindow.h,
+	WorldWindow.cpp;
 
 mainconfig
 	"GUI" = "GUI",
