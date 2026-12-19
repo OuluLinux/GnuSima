@@ -28,7 +28,7 @@ Evidence labels: **[E]** explicit in the docs, **[I]** inferred from the docs, *
 - **Actions** PICKUP and DROP (docs 07 §2.2). No DU emits them.
 - **Internal systems** Stamina and Health are present, but Stamina has no effect on actions yet, and rich-body systems (Temperature, messengers) are absent (docs 07 §3.3 only partly specified).
 - **Energy gating in DT3** (see 14 §limits). Energy is still not a gate for the psychic apparatus.
-- **Memory update after consumption**: after the Schnitzel is eaten, LTM still lists it as a satisfying object (see 14). This is unchanged.
+- **Memory update after consumption** is handled on the PA side (see 14): the eaten type is forgotten, and the agent goes idle when nothing else satisfies the drive.
 - **Scenario editor** and the GUI. Those are the gui-replica phase.
 
 ## 2. Simulation loop (as implemented)
@@ -79,7 +79,7 @@ These are the choices a later reader should check first.
 4. **Nutrition.** CAKE 2.0, SCHNITZEL 2.8, CAN 1.5 stomach units; PLANT 1.0 units, regrowing by 0.02 per step up to 3.0 **[D]**. The docs give no nutrition values.
 5. **Energy and health.** Digestion turns stomach units into energy (0.25 energy per unit). Energy falls by `ENERGY_CONSUMPTION_FACTOR` per step, and by action costs. With no energy, health falls 0.01 per step; otherwise health regains 0.002 per step **[D]**.
 6. **Death.** Health 0 removes the entity, unless it is immortal **[E]** for the existence of the flag (scenario key `immortal`), **[D]** for the rule.
-7. **Consumed food.** Consumables disappear when eaten; regrowing sources stay **[D]**.
+7. **Consumed food.** Consumables disappear when eaten; regrowing sources stay **[D]**. The PA unit forgets the eaten type for 4 cycles (14).
 8. **Random walk.** DUMB and REACTIVE use `SimRandom`, seeded from the world generator, so a seed fixes the walk **[D]**.
 9. **Scenario placement.** `RANDOM` draws position and angle from the world generator, in entity order **[D]**. `LIST` uses the given positions.
 10. **Overwrite keys.** Only `immortal` is applied. Any other `overwriteentitydefaults.*` key is reported as a warning and ignored, so no key is silently dropped **[D]**.
@@ -107,7 +107,7 @@ Physics checks in `SimaCheckWorld` and the UC1 numbers are fixed by the seeds us
 
 ## 8. Known limitations
 
-- The PA agent still searches again after eating (LTM is not updated; 14 §limits). The world phase did not change this.
+- Body-state TPMs such as `STOMACH` have no association, so memory validation reports them (14 §limits).
 - Stamina and the Sleep action have no effect on the decision unit.
 - Acoustic and olfactory sensors are empty channels; no DU reads them.
 - The REMOTE decision unit has a queue but no interface yet; it is only reachable from code and from the scenario loader.

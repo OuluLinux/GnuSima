@@ -443,8 +443,10 @@ int BuildV38(Processor& P)
 		// Value = closeness 1/(1+distance). Body state (I2.4) is perceived the same way.
 		Payload out;
 		const Payload& ext = m.In("I2.3");
-		for(int i = 0; i < ext.GetCount(); i++)
+		for(int i = 0; i < ext.GetCount(); i++) {
+			if(c.IsConsumed(ext.labels[i])) continue;   // eaten: no new trace of it yet
 			out.Add(FindOrCreateTPM(c.ltm, ext.labels[i]), ext.labels[i], 1.0 / (1.0 + ext.values[i]));
+		}
 		const Payload& body = m.In("I2.4");
 		for(int i = 0; i < body.GetCount(); i++)
 			out.Add(FindOrCreateTPM(c.ltm, body.labels[i]), body.labels[i], body.values[i]);
@@ -768,6 +770,7 @@ int BuildV38(Processor& P)
 		c.completedCommand.Clear();
 		const Payload& in = m.In("I6.11");
 		String incoming = in.GetCount() > 0 ? in.labels[0] : String();
+		if(c.IsConsumed(incoming)) incoming.Clear();   // plan built before the meal
 		if(incoming.IsEmpty()) {
 			c.plan.Clear();
 			c.planLabel.Clear();

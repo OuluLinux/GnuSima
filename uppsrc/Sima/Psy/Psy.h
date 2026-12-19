@@ -76,6 +76,15 @@ struct PsyContext {
 	Vector<String> plan;               // F30: steps of the plan in progress
 	String planLabel;                  // F30: label of that plan
 	int cycle = 0;
+	// Consumed object types and the cycle until which they are not perceived or planned
+	// (set when the body reports an EAT; covers the in-flight messages of the pipeline).
+	VectorMap<String, int> consumedUntil;
+	bool IsConsumed(const String& text) const
+	{
+		for(int i = 0; i < consumedUntil.GetCount(); i++)
+			if(cycle < consumedUntil[i] && text.Find(consumedUntil.GetKey(i)) >= 0) return true;
+		return false;
+	}
 
 	double Param(const char* module, const char* name, double def) const
 		{ return par.GetDouble(module, name, def); }

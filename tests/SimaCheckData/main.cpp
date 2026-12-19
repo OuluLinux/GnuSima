@@ -137,10 +137,46 @@ static void TestDisplayString()
 	TCHECK(DataStructureDisplay(wp) == "::WP::7:PHANTASYFLAG:TRUE");
 }
 
+// Forget removes a structure and every association that points at it, so no link
+// is left dangling (used when an object is eaten).
+static void TestForget()
+{
+	DataStructureStore s;
+	DataStructure a, b, c;
+	a.type = DataType::ThingPresentationMesh;
+	a.content = "SCHNITZEL";
+	b.type = DataType::DriveMesh;
+	b.content = "STOMACH";
+	b.qoa = 0.5;
+	b.component = DComponent::Aggressive;
+	b.organ = Organ::Stomach;
+	c.type = DataType::ThingPresentationMesh;
+	c.content = "CAKE";
+	int ia = s.Add(pick(a));
+	int ib = s.Add(pick(b));
+	int ic = s.Add(pick(c));
+	TCHECK(s.Link(ia, ib, "SATISFIES", "stomach", 1.0, false));
+	TCHECK(s.Link(ic, ib, "SATISFIES", "stomach", 1.0, false));
+
+	TCHECK(s.Forget(ia));
+	TCHECK(s.Find(ia) == nullptr);
+	TCHECK(s.Find(ib) != nullptr && s.Find(ic) != nullptr);
+	// The drive keeps its other satisfier, and no association points at the removed id.
+	bool dangling = false;
+	for(int id : s.Ids())
+		for(const Association& x : s.Find(id)->associations)
+			dangling = dangling || x.target == ia;
+	TCHECK(!dangling);
+	for(const String& m : s.Validate())
+		TCHECK(m.Find("missing id") < 0);
+	TCHECK(!s.Forget(ia));    // already gone
+}
+
 CONSOLE_APP_MAIN
 {
 	TestAddFindRemove();
 	TestLinks();
+	TestForget();
 	TestValidate();
 	TestJsonRoundTrip();
 	TestNames();

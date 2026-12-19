@@ -3,6 +3,10 @@
 namespace Sima {
 
 namespace {
+const int ConsumedWindow = 4;   // cycles; command and perception latency is about 3 (docs 14)
+}
+
+namespace {
 
 const VisualObject* FindNearest(const Vector<VisualObject>& list, const String& type)
 {
@@ -70,6 +74,18 @@ bool PsyDecisionUnit::Completed(const String& head, const SensorData& sd) const
 void PsyDecisionUnit::Process(const SensorData& sd, Vector<ActionCommand>& out)
 {
 	if(!ready) return;
+
+	// An eaten object is gone from the world: memory forgets its structures, so the
+	// drive no longer lists it as a satisfier (design; docs 14 limits). Only the
+	// structures of the eaten type are removed; the drive mesh stays.
+	for(const Feedback& f : sd.feedback) {
+		if(!f.success || f.action != "EAT") continue;
+		Vector<int> gone = du.ctx.ltm.FindByContent(DataType::ThingPresentationMesh, f.target);
+		for(int id : gone) du.ctx.ltm.Store().Forget(id);
+		// Messages sent before the meal still carry the type for about 3 cycles.
+		du.ctx.consumedUntil.GetAdd(f.target) = du.ctx.cycle + ConsumedWindow;
+		if(!gone.IsEmpty()) trace.Add("step=" + AsString(sd.step) + " forgot " + f.target);
+	}
 
 	// Completion of the previous head command, decided before the cycle.
 	du.ctx.completedCommand.Clear();

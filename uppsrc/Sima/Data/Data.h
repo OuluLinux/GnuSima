@@ -72,6 +72,9 @@ public:
 	const DataStructure* Find(int id) const;
 	DataStructure* Find(int id);
 	bool Remove(int id);
+	// Removes the structure and every association that points at it, on any structure.
+	// Use it when an object is gone from the world (e.g. eaten): no dangling links remain.
+	bool Forget(int id);
 	int GetCount() const { return items.GetCount(); }
 	Vector<int> Ids() const;
 

@@ -175,6 +175,17 @@ bool DataStructureStore::Remove(int id)
 	return true;
 }
 
+bool DataStructureStore::Forget(int id)
+{
+	if(!Remove(id)) return false;
+	for(int k = 0; k < items.GetCount(); k++) {
+		Vector<Association>& as = items[k].associations;
+		for(int j = as.GetCount() - 1; j >= 0; j--)
+			if(as[j].target == id) as.Remove(j);
+	}
+	return true;
+}
+
 Vector<int> DataStructureStore::Ids() const
 {
 	Vector<int> r;
