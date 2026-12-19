@@ -16,25 +16,17 @@ public:
 	virtual Size GetStdSize(const Value&) const { return Size(0, 20); }
 };
 
-// The grey image box of the Description group. Draws the image when one is set, otherwise
-// a note with the file name.
-class ImageBox : public Ctrl {
-public:
-	Image image;
-	String note;
+}
 
-	virtual void Paint(Draw& w) override
-	{
-		Size sz = GetSize();
-		w.DrawRect(sz, SColorFace());
-		if(!IsNull(image)) {
-			Size is = image.GetSize();
-			w.DrawImage((sz.cx - is.cx) / 2, (sz.cy - is.cy) / 2, image);
-		} else if(!note.IsEmpty())
-			w.DrawText(6, 6, note, StdFont().Italic(), SColorDisabled());
-	}
-};
-
+void ImageBox::Paint(Draw& w)
+{
+	Size sz = GetSize();
+	w.DrawRect(sz, SColorFace());
+	if(!IsNull(image)) {
+		Size is = image.GetSize();
+		w.DrawImage((sz.cx - is.cx) / 2, (sz.cy - is.cy) / 2, image);
+	} else if(!note.IsEmpty())
+		w.DrawText(6, 6, note, StdFont().Italic(), SColorDisabled());
 }
 
 ScenarioSelector::ScenarioSelector(const String& r)
@@ -47,7 +39,7 @@ ScenarioSelector::ScenarioSelector(const String& r)
 	list.NoHeader();
 	list.AddColumn("Scenario").SetDisplay(Single<BoldDisplay>());
 	list.AddIndex("file");
-	list.WhenCursor = THISBACK(OnSelect);
+	list.WhenCursor = [=] { OnSelect(); };
 	Add(list.HSizePos(8, 8).TopPos(24, 170));
 
 	descGroup.SetLabel("Description");
@@ -68,17 +60,18 @@ ScenarioSelector::ScenarioSelector(const String& r)
 	Add(longDesc.HSizePos(8, 8).TopPos(400, 150));
 
 	impstage.SetLabel("impstage");
-	autostart.SetLabel("autostart").Set(true);
+	autostart.SetLabel("autostart");
+	autostart.SetData(true);
 	adaptor.SetLabel("adaptor");
 	Add(impstage.LeftPos(8, 90).BottomPos(10, 24));
 	Add(autostart.LeftPos(100, 90).BottomPos(10, 24));
 	Add(adaptor.LeftPos(192, 90).BottomPos(10, 24));
 	editButton.SetLabel("Edit");
-	editButton <<= THISBACK(OnEdit);
+	editButton.WhenAction = [=] { OnEdit(); };
 	startButton.SetLabel("Start Scenario");
-	startButton <<= THISBACK(OnStart);
+	startButton.WhenAction = [=] { OnStart(); };
 	exitButton.SetLabel("Exit");
-	exitButton <<= THISBACK(Close);
+	exitButton.WhenAction = [=] { Close(); };
 	Add(editButton.RightPos(8, 90).BottomPos(10, 24));
 	Add(exitButton.RightPos(102, 90).BottomPos(10, 24));
 	Add(startButton.RightPos(196, 150).BottomPos(10, 24));

@@ -13,6 +13,16 @@ namespace GnuSima {
 
 using namespace Upp;
 
+// The grey image box of the Description group. Draws the image when one is set, otherwise
+// a note with the file name.
+class ImageBox : public Ctrl {
+public:
+	Image image;
+	String note;
+
+	virtual void Paint(Draw& w) override;
+};
+
 class ScenarioSelector : public TopWindow {
 public:
 	// root: the directory that holds config/ (default: the current directory).
@@ -35,12 +45,10 @@ private:
 	ArrayCtrl list;
 	Label scenarioGroup, descGroup;
 	Label titleLabel, titleValue, fieldLabel, fieldValue, fileLabel, fileValue;
-	Ctrl imageBox;
+	ImageBox imageBox;
 	DocEdit shortDesc, longDesc;
 	Option impstage, autostart, adaptor;
 	Button startButton, exitButton, editButton;
-	Image image;
-	String imageNote;
 };
 
 }
