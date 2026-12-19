@@ -141,4 +141,36 @@ void CyclicStore::Redistribute()
 	for(int i = 0; i < areas.GetCount(); i++) areas[i] = share;
 }
 
+double CyclicStore::Use(const String& module, double amount)
+{
+	double taken = Withdraw(module, amount);
+	// Explicit initialisation: GetAdd leaves a new double uninitialised.
+	int u = usedThisCycle.Find(module);
+	if(u < 0) usedThisCycle.Add(module, taken);
+	else usedThisCycle[u] += taken;
+	return taken;
+}
+
+double CyclicStore::Demand(const String& module, double def) const
+{
+	int i = history.Find(module);
+	if(i < 0 || history[i].IsEmpty()) return def;
+	double sum = 0;
+	for(double v : history[i]) sum += v;
+	return sum / history[i].GetCount();
+}
+
+void CyclicStore::EndCycle()
+{
+	for(int i = 0; i < areas.GetCount(); i++) {
+		String m = areas.GetKey(i);
+		int u = usedThisCycle.Find(m);
+		double used = u < 0 ? 0.0 : usedThisCycle[u];
+		Vector<double>& h = history.GetAdd(m);
+		h.Add(used);
+		if(h.GetCount() > 5) h.Remove(0);
+	}
+	usedThisCycle.Clear();
+}
+
 }

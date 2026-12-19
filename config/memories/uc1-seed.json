@@ -93,6 +93,14 @@
           "identifier": "SCHNITZEL",
           "weight": 1.0,
           "directed": false
+        },
+        {
+          "target": 8,
+          "targetType": "DM",
+          "type": "SATISFIES",
+          "identifier": "stomach",
+          "weight": 1.0,
+          "directed": false
         }
       ]
     },
@@ -195,6 +203,14 @@
           "targetType": "TPM",
           "type": "DRIVE",
           "identifier": "stomach",
+          "weight": 1.0,
+          "directed": false
+        },
+        {
+          "target": 3,
+          "targetType": "TPM",
+          "type": "SATISFIES",
+          "identifier": "SCHNITZEL",
           "weight": 1.0,
           "directed": false
         }

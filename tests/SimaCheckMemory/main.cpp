@@ -110,6 +110,20 @@ static void TestCyclicStore()
 	TCHECK(dt3.Available("F07") > 0.174 && dt3.Available("F07") < 0.176);
 	TCHECK(dt3.Available("F08") == dt3.Available("F07"));
 	TCHECK(dt3.Total() > 0.349 && dt3.Total() < 0.351);   // sum preserved
+
+	// Use counts as this cycle's use; the demand is the mean of the last cycles.
+	CyclicStore use("DT3");
+	use.Deposit("F07", 1.0);
+	TCHECK(use.Demand("F07", 1.0) == 1.0);                 // no history yet: default
+	TCHECK(use.Use("F07", 0.25) > 0.249 && use.Use("F07", 0.25) < 0.251);
+	use.EndCycle();                                       // this cycle used 0.5
+	TCHECK(use.Demand("F07", 1.0) > 0.499 && use.Demand("F07", 1.0) < 0.501);
+	use.Deposit("F07", 1.0);
+	use.Use("F07", 1.5);                                  // takes all 1.5 that are there
+	use.EndCycle();                                       // history: 0.5, 1.5
+	double d = use.Demand("F07", 0.0);
+	TCHECK(d > 0.999 && d < 1.001);                        // mean of the two cycles
+	TCHECK(use.Demand("F99", 0.3) == 0.3);                 // unknown module: default
 }
 
 static void TestLongTermFile()

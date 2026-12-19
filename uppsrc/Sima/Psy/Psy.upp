@@ -1,8 +1,15 @@
-description "SiMA Psy: Psychic apparatus: module base, interfaces, registry, processor, F-modules\377";
+description "SiMA Psy: psychic apparatus v38: module base, interfaces, processor, 42 modules, UC1 agent\377";
 
 uses
-	Core;
+	Core,
+	Sima/Data,
+	Sima/Memory,
+	Sima/Props,
+	Sima/World;
 
 file
 	Psy.h,
-	Psy.cpp;
+	Psy.cpp,
+	V38.cpp,
+	Agent.h,
+	Agent.cpp;

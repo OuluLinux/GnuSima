@@ -87,6 +87,12 @@ public:
 	double Withdraw(const String& module, double amount);
 	double Available(const String& module) const;
 	double Total() const;
+	// Takes up to amount, like Withdraw, and counts it as this cycle's use of the module.
+	double Use(const String& module, double amount);
+	// Average use of the last five cycles. Returns def when the module has no history.
+	double Demand(const String& module, double def = 1.0) const;
+	// Ends the cycle: stores each module's use in its history and clears the counters.
+	void EndCycle();
 	// Neutralized intensity is redistributed after each cycle (docs 05 section 3.1).
 	// Design: the total is split equally among the reserved areas. The sum is preserved.
 	void Redistribute();
@@ -94,6 +100,8 @@ public:
 private:
 	String name;
 	VectorMap<String, double> areas;
+	VectorMap<String, double> usedThisCycle;
+	VectorMap<String, Vector<double>> history;
 };
 
 }

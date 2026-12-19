@@ -1,0 +1,12 @@
+description "UC1 acceptance: Adam seeks Schnitzel runs headless, eats, and is deterministic\377";
+
+uses
+	Core,
+	Sima/World,
+	Sima/Psy;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "";

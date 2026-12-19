@@ -1,0 +1,11 @@
+description "Checks for Sima/Psy: registry of the 42 v38 modules, edges, double-buffered messages, activation order\377";
+
+uses
+	Core,
+	Sima/Psy;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "";
