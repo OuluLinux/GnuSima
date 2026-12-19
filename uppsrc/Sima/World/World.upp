@@ -1,8 +1,13 @@
-description "SiMA world: 2D field, entities, scheduler, deterministic random\377";
+description "SiMA world: 2D field, entities, scheduler, circle physics, bodies, decision-unit interface\377";
 
 uses
-	Core;
+	Core,
+	Sima/Props;
 
 file
 	World.h,
-	World.cpp;
+	World.cpp,
+	DecisionUnit.h,
+	DecisionUnit.cpp,
+	Entities.h,
+	Entities.cpp;

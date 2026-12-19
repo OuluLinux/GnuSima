@@ -1,4 +1,4 @@
-description "SiMA Psy: psychic apparatus v38: module base, interfaces, processor, 42 modules, UC1 agent\377";
+description "SiMA Psy: psychic apparatus v38: module base, interfaces, processor, 42 modules, psychoanalytic decision unit\377";
 
 uses
 	Core,
@@ -11,5 +11,5 @@ file
 	Psy.h,
 	Psy.cpp,
 	V38.cpp,
-	Agent.h,
-	Agent.cpp;
+	PsyDU.h,
+	PsyDU.cpp;

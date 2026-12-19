@@ -1,0 +1,13 @@
+description "Scenario loader: SIMPLE_PROPERTY_LOADER v3 parsing, errors, entity factory, seeded placement\377";
+
+uses
+	Core,
+	Sima/Scenario,
+	Sima/World,
+	Sima/Psy;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "";

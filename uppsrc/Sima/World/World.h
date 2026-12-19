@@ -51,6 +51,8 @@ public:
 	double radius = 5;
 	double weight = 1;
 	bool alive = true;
+	bool stationary = false;          // infinite mass: never pushed (docs 07 section 2.2)
+	Vector<int> contacts;             // ids touching this entity after the last physics pass
 };
 
 // Deterministic generator (xorshift64*). The same seed gives the same run.
@@ -87,8 +89,12 @@ public:
 	// Shortest vector from a to b on the torus (or plain difference with walls).
 	Vec2 Delta(const Vec2& from, const Vec2& to) const;
 
-	// One step: update, sense, process, execute, each over all living entities,
-	// then dead entities are removed.
+	// Circle contacts (design, docs 07 section 1 "MasonPhysics" is not documented): an
+	// overlap is split between the two bodies by inverse weight; stationary bodies do
+	// not move. Fills WorldEntity::contacts. Runs after execute in Step().
+	void ResolveCollisions();
+
+	// One step: update, sense, process, execute, physics, then dead entities are removed.
 	void Step();
 
 private:

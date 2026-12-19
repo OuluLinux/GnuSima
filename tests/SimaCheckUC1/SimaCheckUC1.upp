@@ -1,7 +1,8 @@
-description "UC1 acceptance: Adam seeks Schnitzel runs headless, eats, and is deterministic\377";
+description "UC1 acceptance: Adam seeks Schnitzel runs headless from the scenario file, eats, and is deterministic\377";
 
 uses
 	Core,
+	Sima/Scenario,
 	Sima/World,
 	Sima/Psy;
 

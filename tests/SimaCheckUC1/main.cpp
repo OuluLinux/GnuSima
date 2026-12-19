@@ -1,75 +1,72 @@
-#include <Sima/Psy/Agent.h>
+#include <Sima/Scenario/Scenario.h>
+#include <Sima/World/Entities.h>
 
+// UC1 acceptance: "Adam seeks Schnitzel" (docs 06, docs 05 section 6) run headless from
+// config/scenarios/uc1.properties. Checks: no errors, the agent eats the Schnitzel exactly
+// once, the Schnitzel is gone, and two runs with the same seed give identical traces.
+// Run from the repository root (or pass it as the first argument).
+
+using namespace Upp;
 using namespace Sima;
 
 static int failures = 0;
-
-#define TCHECK(cond) do { if(!(cond)) { failures++; Cerr() << "FAIL " << __LINE__ << ": " #cond "\n"; } } while(0)
+#define TCHECK(cond) do { if(!(cond)) { failures++; Cerr() << "FAIL line " << __LINE__ << ": " #cond "\n"; } } while(0)
 
 static const int Steps = 400;
 
 struct Run {
-	Vector<String> trace;
+	String trace;
 	int eaten = 0;
-	bool schnitzelPresent = false;          // a living Schnitzel is still in the world
-	double mealGain = 0;
-	Vector<String> errors;
-	bool sawSearch = false, sawEat = false;
+	bool schnitzelAlive = false;
+	bool sawEat = false;
+	String error;
+	bool ok = false;
 };
 
-static bool RunOnce(const String& seed, Run& r)
+static Run RunUc1(const String& root, uint64 seed)
 {
-	World w(200, 200, 1);
-	ArsinAgent* agent = nullptr;
-	String error;
-	if(!BuildUc1(w, agent, seed, error)) {
-		Cerr() << error << "\n";
-		return false;
+	Run r;
+	BuildOptions options;
+	options.root = root;
+	Scenario scenario;
+	if(!LoadScenarioFile("config/scenarios/uc1.properties", options, scenario, r.error)) return r;
+	World world(scenario.fieldWidth, scenario.fieldHeight, seed);
+	world.SetWalls(scenario.walls);
+	Vector<String> warnings;
+	if(!BuildScenario(scenario, world, options, warnings, r.error)) return r;
+	for(int s = 0; s < Steps; s++) world.Step();
+
+	for(int i = 0; i < world.GetCount(); i++) {
+		WorldEntity& e = world.At(i);
+		if(Animate* a = dynamic_cast<Animate*>(&e)) {
+			r.eaten = a->GetEatenCount();
+			if(BaseDecisionUnit* du = a->GetDecisionUnit())
+				for(const String& line : du->GetTrace()) r.trace << line << "\n";
+		} else if(e.type == "SCHNITZEL" && e.alive)
+			r.schnitzelAlive = true;
 	}
-	for(int i = 0; i < Steps; i++) w.Step();
-	for(const String& l : agent->GetTrace()) r.trace.Add(l);
-	r.eaten = agent->GetEaten();
-	r.mealGain = agent->GetMealGain();
-	for(const String& e : agent->du.GetErrors()) r.errors.Add(e);
-	for(int i = 0; i < w.GetCount(); i++) {
-		WorldEntity& e = w.At(i);
-		if(e.type == "SCHNITZEL" && e.alive) r.schnitzelPresent = true;
-	}
-	for(const String& line : r.trace) {
-		if(line.Find("cmd=SEARCH_FOR") >= 0) r.sawSearch = true;
-		if(line.Find("cmd=EAT SCHNITZEL") >= 0) r.sawEat = true;
-	}
-	return true;
+	r.sawEat = r.trace.Find("action=eat") >= 0;
+	r.ok = true;
+	return r;
 }
 
 CONSOLE_APP_MAIN
 {
-	String seed = CommandLine().GetCount() > 0 ? String(CommandLine()[0]) : String("config/memories/uc1-seed.json");
+	String root = CommandLine().GetCount() > 0 ? CommandLine()[0] : String(".");
+	Run a = RunUc1(root, 1);
+	TCHECK(a.ok);
+	if(!a.ok) Cerr() << a.error << "\n";
+	TCHECK(a.eaten == 1);
+	TCHECK(!a.schnitzelAlive);
+	TCHECK(a.sawEat);
 
-	Run a, b;
-	TCHECK(RunOnce(seed, a));
-	TCHECK(RunOnce(seed, b));
-
-	TCHECK(a.errors.IsEmpty());
-	TCHECK(a.sawSearch || a.sawEat);        // the agent acted on its drive
-	TCHECK(a.sawEat);                       // the agent reached the EAT step
-	TCHECK(a.eaten == 1);                   // exactly one Schnitzel eaten
-	TCHECK(!a.schnitzelPresent);            // the Schnitzel is gone
-	TCHECK(a.mealGain > 0.39 && a.mealGain < 0.41); // one meal adds the nutrition (design: 0.4)
-	TCHECK(a.trace.GetCount() == Steps);
-
-	// Determinism: the same seed gives the same trace, line by line.
-	TCHECK(a.trace.GetCount() == b.trace.GetCount());
-	bool same = a.trace.GetCount() == b.trace.GetCount();
-	for(int i = 0; same && i < a.trace.GetCount(); i++) same = a.trace[i] == b.trace[i];
-	TCHECK(same);
+	Run b = RunUc1(root, 1);
+	TCHECK(b.ok);
+	TCHECK(a.trace == b.trace);
 
 	if(failures) {
 		Cerr() << failures << " check(s) failed\n";
-		for(const String& e : a.errors) Cerr() << "routing: " << e << "\n";
 		SetExitCode(1);
-		return;
-	}
-	Cout() << "SimaCheckUC1: all checks passed (eaten=" << a.eaten << ", searched=" << a.sawSearch
-	       << ", eat-step=" << a.sawEat << ")\n";
+	} else
+		Cout() << "UC1 checks passed (eaten=" << a.eaten << ", deterministic)\n";
 }

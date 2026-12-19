@@ -1,6 +1,6 @@
 # 14 v38 implementation design
 
-[← Index](README.md) · Code: `uppsrc/Sima/Psy/` (`Psy.h`, `Psy.cpp`, `V38.cpp`, `Agent.cpp`) · Tests: `tests/SimaCheckPsy`, `tests/SimaCheckUC1`
+[← Index](README.md) · Code: `uppsrc/Sima/Psy/` (`Psy.h`, `Psy.cpp`, `V38.cpp`, `PsyDU.cpp`) · Tests: `tests/SimaCheckPsy`, `tests/SimaCheckUC1`
 
 This document records what the psy-v38 phase built, the design decisions where the documents leave the algorithm open **[U]**, and what the acceptance run does and does not show. It writes back into the specification as the AGENTS rule requires: every design choice below is labelled **design**, and the code comment above the module says the same.
 

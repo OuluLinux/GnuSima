@@ -78,6 +78,32 @@ Vec2 World::Delta(const Vec2& from, const Vec2& to) const
 	return Vec2(ShortestAxis(d.x, width), ShortestAxis(d.y, height));
 }
 
+void World::ResolveCollisions()
+{
+	int n = entities.GetCount();
+	for(int i = 0; i < n; i++) entities[i]->contacts.Clear();
+	for(int i = 0; i < n; i++) {
+		for(int j = i + 1; j < n; j++) {
+			WorldEntity& a = *entities[i];
+			WorldEntity& b = *entities[j];
+			if(!a.alive || !b.alive) continue;
+			Vec2 d = Delta(a.position, b.position);      // from a to b
+			double dist = std::sqrt(d.x * d.x + d.y * d.y);
+			double overlap = a.radius + b.radius - dist;
+			if(overlap <= 0) continue;
+			a.contacts.Add(b.id);
+			b.contacts.Add(a.id);
+			Vec2 dir = dist > 1e-9 ? d * (1.0 / dist) : Vec2(1, 0);
+			double ia = a.stationary ? 0 : 1.0 / std::max(a.weight, 1e-6);
+			double ib = b.stationary ? 0 : 1.0 / std::max(b.weight, 1e-6);
+			double sum = ia + ib;
+			if(sum <= 0) continue;
+			a.position = a.position - dir * (overlap * ia / sum);
+			b.position = b.position + dir * (overlap * ib / sum);
+		}
+	}
+}
+
 void World::Step()
 {
 	for(int phase = 0; phase < 4; phase++) {
@@ -92,6 +118,7 @@ void World::Step()
 			}
 		}
 	}
+	ResolveCollisions();
 	for(int i = entities.GetCount() - 1; i >= 0; i--)
 		if(!entities[i]->alive)
 			entities.Remove(i);

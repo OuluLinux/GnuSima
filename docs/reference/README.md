@@ -22,6 +22,7 @@ These documents are meant to support a future GnuSima re-implementation that is 
 | 12 | [Glossary](12-glossary.md) | German/English terms, abbreviations, naming |
 | 13 | [Wiki page catalogue](13-wiki-page-catalogue.md) | All 115 API-listed wiki titles with revision, summary and where they are used |
 | 14 | [v38 implementation design](14-v38-design.md) | Psy framework, status of the 42 modules, design choices for open algorithms, UC1 run and its limits |
+| 15 | [World phase implementation](15-world-design.md) | Physics, bodies, sensors and actions, decision-unit boundary, scenario loader, headless runner and the choices made where the docs are silent |
 
 ### Diagrams (`diagrams/*.puml`)
 

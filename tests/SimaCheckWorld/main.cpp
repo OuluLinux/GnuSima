@@ -103,6 +103,49 @@ static void TestDeterminism()
 	TCHECK(differ);
 }
 
+// Physics: overlapping circles are pushed apart by inverse weight, a stationary body
+// does not move, and each body lists the other as a contact.
+static void TestPhysics()
+{
+	World w(200, 200, 1);
+	w.SetWalls(true);
+	One<WorldEntity> light = One<WorldEntity>(new WorldEntity);
+	light->position = Vec2(50, 50);
+	light->radius = 5;
+	light->weight = 1;
+	One<WorldEntity> heavy = One<WorldEntity>(new WorldEntity);
+	heavy->position = Vec2(58, 50);
+	heavy->radius = 5;
+	heavy->weight = 3;
+	One<WorldEntity> wall = One<WorldEntity>(new WorldEntity);
+	wall->position = Vec2(100, 100);
+	wall->radius = 5;
+	wall->stationary = true;
+	One<WorldEntity> pebble = One<WorldEntity>(new WorldEntity);
+	pebble->position = Vec2(106, 100);
+	pebble->radius = 5;
+	pebble->stationary = true;
+	int l = w.Add(pick(light)), h = w.Add(pick(heavy));
+	int s = w.Add(pick(wall)), p = w.Add(pick(pebble));
+
+	w.ResolveCollisions();
+	WorldEntity* a = w.Find(l);
+	WorldEntity* b = w.Find(h);
+	double gap = w.Delta(a->position, b->position).x;
+	TCHECK(gap >= 9.999 && gap <= 10.001);          // circles now just touch
+	// The light body moves 3/4 of the overlap, the heavy one 1/4.
+	TCHECK(std::fabs(a->position.x - (50 - 0.75 * 2)) < 1e-9);
+	TCHECK(std::fabs(b->position.x - (58 + 0.25 * 2)) < 1e-9);
+	TCHECK(a->contacts.GetCount() == 1 && a->contacts[0] == h);
+	TCHECK(b->contacts.GetCount() == 1 && b->contacts[0] == l);
+
+	WorldEntity* sw = w.Find(s);
+	WorldEntity* sp = w.Find(p);
+	TCHECK(sw->position.x == 100 && sp->position.x == 106);   // stationary: not pushed
+	TCHECK(sw->contacts.GetCount() == 1 && sw->contacts[0] == p);
+	TCHECK(sp->contacts.GetCount() == 1 && sp->contacts[0] == s);
+}
+
 CONSOLE_APP_MAIN
 {
 	TestAngles();
@@ -110,6 +153,7 @@ CONSOLE_APP_MAIN
 	TestPhaseOrder();
 	TestMovementAndRemoval();
 	TestDeterminism();
+	TestPhysics();
 	if(failures) {
 		Cerr() << failures << " check(s) failed\n";
 		SetExitCode(1);

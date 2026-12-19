@@ -158,8 +158,8 @@ Memory-related classes:
 
 Added with the psy-v38 phase; behaviour and design choices are in [14](14-v38-design.md).
 
-- **Packages.** `Sima/Psy` (`Psy.h`, `Psy.cpp`, `V38.cpp`, `Agent.h`, `Agent.cpp`). Documented names only: module ids `F01`…`F62` (42), interface ids `I<a>.<b>` (61 edges), store names `DT1`, `DT2`, `DT3`.
-- **Classes (design names, not from the archive).** `Payload` (one interface's rows), `Module` (one F-module: id, name, activation function, inbox), `Processor` (registry, routing, cycle), `PsyContext` (stores, memory, parameters, body commands), `Repressed` (one DT2 entry), `ArsinAgent` (the agent entity, a `WorldEntity`).
-- **Functions.** `BuildV38` (registers the 42 modules and the 61 edges), `BuildUc1` (the UC1 world), `DefaultDecisionUnitParameters`.
+- **Packages.** `Sima/Psy` (`Psy.h`, `Psy.cpp`, `V38.cpp`, `PsyDU.h`, `PsyDU.cpp`). Documented names only: module ids `F01`…`F62` (42), interface ids `I<a>.<b>` (61 edges), store names `DT1`, `DT2`, `DT3`.
+- **Classes (design names, not from the archive).** `Payload` (one interface's rows), `Module` (one F-module: id, name, activation function, inbox), `Processor` (registry, routing, cycle), `PsyContext` (stores, memory, parameters, body commands), `Repressed` (one DT2 entry), `PsyDecisionUnit` (the PA decision unit, a `BaseDecisionUnit`).
+- **Functions.** `BuildV38` (registers the 42 modules and the 61 edges), `DefaultDecisionUnitParameters`.
 - **Parameter keys read by the modules** (all listed in `config/personality_parameters/decision_unit/default.properties`). Documented in 07 §5.2: `F07.SUPER_EGO_STRENGTH`, `F07.PSYCHIC_ENERGY_THRESHOLD`, `F07.PSYCHIC_ENERGY_PRIORITY`, `F56.ENERGY_REDUCTION_RATE_SEXUAL`, `F56.ENERGY_REDUCTION_RATE_SELF_PRESERV`, `F26.NUMBER_OF_GOALS_TO_PASS`, `F26.AFFECT_THRESHOLD`, `F45.PERCEPTION_REDUCE_FACTOR`, `F46.MATCH_THRESHOLD`, `F48.SPLITFACTOR_STOMACH`, `F64.SPLITFACTOR_*`, `F39.IMPACT_FACTOR`. Design names with no value in the archive: `F03.HOMEOSTASIS_STOMACH`, `F06.REPRESSION_THRESHOLD`, `F19.REPRESSION_THRESHOLD`, `F23.FOCUS_COUNT`, `F55.RULE_THRESHOLD`, `F56.LIBIDO_GENERATION_RATE`.
 - **Seed data.** `config/memories/uc1-seed.json` gained the association `SATISFIES` between the SCHNITZEL TPM (id 3) and the stomach drive mesh (id 8), in both directions. This link is inferred **[I]**: the archive shows no link of this kind.

@@ -1,7 +1,10 @@
-description "SiMA Scenario: Scenario loader and entity factory\377";
+description "SiMA Scenario: scenario loader (SIMPLE_PROPERTY_LOADER v3) and entity factory\377";
 
 uses
-	Core;
+	Core,
+	Sima/Props,
+	Sima/World,
+	Sima/Psy;
 
 file
 	Scenario.h,
