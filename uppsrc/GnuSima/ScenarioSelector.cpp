@@ -21,12 +21,12 @@ public:
 void ImageBox::Paint(Draw& w)
 {
 	Size sz = GetSize();
-	w.DrawRect(sz, SColorFace());
+	w.DrawRect(sz, Color(200, 200, 200));   // grey box (08 section 2)
 	if(!IsNull(image)) {
 		Size is = image.GetSize();
 		w.DrawImage((sz.cx - is.cx) / 2, (sz.cy - is.cy) / 2, image);
 	} else if(!note.IsEmpty())
-		w.DrawText(6, 6, note, StdFont().Italic(), SColorDisabled());
+		w.DrawText(6, 6, note, StdFont().Italic(), SColorText(), sz.cx - 12);
 }
 
 ScenarioSelector::ScenarioSelector(const String& r)
