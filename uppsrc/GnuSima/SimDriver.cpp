@@ -77,6 +77,22 @@ Vector<String> SimDriver::GetWarnings()
 	return clone(warnings);
 }
 
+Vector<SimDriver::EntityRow> SimDriver::Entities()
+{
+	Mutex::Lock __(mtx);
+	Vector<EntityRow> rows;
+	if(!world) return rows;
+	for(int i = 0; i < world->GetCount(); i++) {
+		Sima::WorldEntity& e = world->At(i);
+		EntityRow& r = rows.Add();
+		r.id = e.id;
+		r.type = e.type;
+		r.x = e.position.x;
+		r.y = e.position.y;
+	}
+	return rows;
+}
+
 int SimDriver::GetStep()
 {
 	Mutex::Lock __(mtx);

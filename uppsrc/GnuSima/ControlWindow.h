@@ -22,13 +22,25 @@ private:
 	void OnNext();
 	void OnRestart();
 	void Refresh();
+	void BuildInspector();
+	void RefreshInspector();
+	void OnSelectEntity();
 
 	SimDriver& drv;
 	MenuBar menu;
 	TabCtrl tabs;
 	ParentCtrl aboutPane;
 	Label aboutTitle, aboutBy, aboutLink, aboutText;
-	Label displaysNote, inspectorsNote, modelNote, eventlogNote, consoleNote;
+	Label displaysNote, modelNote, eventlogNote, consoleNote;
+
+	// Inspectors tab (08 section 4.3): entity list, location, property rows and buttons.
+	ParentCtrl inspectorPane;
+	ArrayCtrl entityList;
+	Vector<int> entityIds;      // entity id of each list row
+	int shownId = -1;           // entity shown in the property rows, -1 for none
+	Label location, locationValue, inspectorTitle;
+	Label propName[7], propValue[7];
+	Button entityDetails, bodyDetails, brainDetails, overview, emptyList, detach;
 	Button playPause, nextStep, restart;
 	Label stepLabel;
 	DropList timeMode;

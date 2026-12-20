@@ -36,6 +36,14 @@ public:
 	bool HasWorld() { return !world.IsEmpty(); }
 	// Warnings from the last successful build (unimplemented scenario keys and the like).
 	Vector<String> GetWarnings();
+
+	// One row per entity of the world, copied under the lock for the Inspectors tab.
+	struct EntityRow : Moveable<EntityRow> {
+		int id = -1;
+		String type;
+		double x = 0, y = 0;
+	};
+	Vector<EntityRow> Entities();
 	const String& GetFile() const { return file; }
 
 	int GetStep();
