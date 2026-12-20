@@ -24,8 +24,7 @@ static Color TypeColor(const String& type)
 Size WorldField::FieldSize() const
 {
 	if(!driver) return Size(0, 0);
-	Sima::World& world = driver->World();
-	return Size((int)(world.GetWidth() * scale) + 1, (int)(world.GetHeight() * scale) + 1);
+	return Size((int)(driver->GetFieldWidth() * scale) + 1, (int)(driver->GetFieldHeight() * scale) + 1);
 }
 
 void WorldField::Paint(Draw& w)
@@ -33,12 +32,15 @@ void WorldField::Paint(Draw& w)
 	Size view = GetSize();
 	w.DrawRect(view, White());
 	if(!driver) return;
+	// The worker thread may be stepping or swapping the world: hold the lock for the paint.
+	Mutex::Lock __(driver->Mtx());
+	if(!driver->HasWorld()) return;
 	Sima::World& world = driver->World();
 
 	// The field is drawn in its own coordinates; the scroll position moves the origin.
 	w.Offset(-offset.x, -offset.y);
 
-	Size fs = FieldSize();
+	Size fs((int)(world.GetWidth() * scale) + 1, (int)(world.GetHeight() * scale) + 1);
 	// Nothing outside the world square is drawn (vision arcs may reach past the edge).
 	w.Clip(0, 0, fs.cx, fs.cy);
 	w.DrawRect(0, 0, fs.cx, fs.cy, Color(245, 245, 240));

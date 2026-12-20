@@ -5,8 +5,6 @@ namespace GnuSima {
 using namespace Upp;
 
 // Milliseconds between the steps of a running simulation (design: the docs give no rate).
-static const int TickMs = 40;
-static const int TimerId = 1;  // id of the simulation timer (Ctrl timers take an int id)
 
 ControlWindow::ControlWindow(SimDriver& d)
 	: drv(d)
@@ -67,7 +65,7 @@ ControlWindow::ControlWindow(SimDriver& d)
 
 void ControlWindow::Refresh()
 {
-	int step = drv.GetStep();
+	int step = drv.GetStep();  // locks the driver; the worker may be running
 	// The label shows "At Start" before the first step, then the step number (08 section 4.2).
 	if(step == 0)
 		stepLabel.SetLabel("At Start");
@@ -76,35 +74,27 @@ void ControlWindow::Refresh()
 	playPause.SetLabel(drv.IsRunning() ? "\u275A\u275A" : "\u25B6");
 }
 
-void ControlWindow::OnTick()
-{
-	drv.Step(drv.GetSkip());
-}
-
 void ControlWindow::OnPlayPause()
 {
-	if(drv.IsRunning()) {
-		KillTimeCallback(TimerId);
-		drv.SetRunning(false);
-	}
-	else {
-		SetTimeCallback(-TickMs, [=] { OnTick(); }, TimerId);
-		drv.SetRunning(true);
-	}
+	if(drv.IsRunning())
+		drv.Pause();
+	else
+		drv.Play();
 }
 
 void ControlWindow::OnNext()
 {
-	if(drv.IsRunning()) return;  // stepping by hand while running would race the timer
+	if(drv.IsRunning()) return;  // stepping by hand while running would race the worker
 	drv.Step(1);
 }
 
 void ControlWindow::OnRestart()
 {
-	KillTimeCallback(TimerId);
-	String error;
-	if(!drv.Restart(error))
-		PromptOK("The simulation cannot be restarted:&" + error);
+	drv.Pause();
+	drv.RestartAsync([=](const String& error) {
+		if(error.GetCount())
+			PromptOK("The simulation cannot be restarted:&" + error);
+	});
 }
 
 }

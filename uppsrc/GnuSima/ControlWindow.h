@@ -18,7 +18,6 @@ public:
 	explicit ControlWindow(SimDriver& drv);
 
 private:
-	void OnTick();
 	void OnPlayPause();
 	void OnNext();
 	void OnRestart();
