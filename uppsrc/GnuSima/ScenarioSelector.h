@@ -3,6 +3,7 @@
 
 #include <CtrlLib/CtrlLib.h>
 #include <Sima/Scenario/Scenario.h>
+#include "SimDriver.h"
 
 // ARS Scenario Selector (docs/reference/08-gui-reference.md section 2). The layout and
 // texts follow the documentation; the scenario list comes from Sima::ListScenarios.
@@ -31,10 +32,10 @@ public:
 	// File of the scenario that Start Scenario last accepted (empty if none).
 	const String& GetStarted() const { return started; }
 
-	// The world built by Start Scenario; empty until a scenario is started. The caller
-	// takes ownership (main opens the world display window with it).
-	bool HasWorld() const { return !world.IsEmpty(); }
-	One<Sima::World> TakeWorld() { return pick(world); }
+	// The simulation built by Start Scenario; empty until a scenario is started. The caller
+	// takes ownership (main opens the simulator windows with it).
+	bool HasDriver() const { return !driver.IsEmpty(); }
+	One<SimDriver> TakeDriver() { return pick(driver); }
 
 private:
 	void Fill();
@@ -46,7 +47,7 @@ private:
 	String root;
 	Vector<Sima::ScenarioEntry> entries;
 	String started;
-	One<Sima::World> world;
+	One<SimDriver> driver;
 
 	ArrayCtrl list;
 	Label scenarioGroup, descGroup;

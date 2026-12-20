@@ -136,28 +136,19 @@ void ScenarioSelector::OnStart()
 		PromptOK("The scenario cannot be loaded:&" + e.error);
 		return;
 	}
-	Sima::Scenario s;
-	Sima::BuildOptions options;
-	options.root = root;
+	One<SimDriver> built = MakeOne<SimDriver>(root, e.file);
 	String error;
-	if(!Sima::LoadScenarioFile(e.file, options, s, error)) {
-		PromptOK("The scenario cannot be loaded:&" + error);
-		return;
-	}
-	One<Sima::World> built = MakeOne<Sima::World>(s.fieldWidth, s.fieldHeight, 1);
-	built->SetWalls(s.walls);
-	Vector<String> warnings;
-	if(!Sima::BuildScenario(s, *built, options, warnings, error)) {
+	if(!built->Load(error)) {
 		PromptOK("The scenario cannot be built:&" + error);
 		return;
 	}
 	started = e.file;
-	world = pick(built);
-	if(warnings.GetCount()) {
-		String text = "Scenario \"" + s.title + "\" loaded with warnings:";
-		for(const String& w : warnings) text << "&" << w;
+	if(built->GetWarnings().GetCount()) {
+		String text = "Scenario \"" + e.title + "\" loaded with warnings:";
+		for(const String& w : built->GetWarnings()) text << "&" << w;
 		PromptOK(text);
 	}
+	driver = pick(built);
 	Close();
 }
 

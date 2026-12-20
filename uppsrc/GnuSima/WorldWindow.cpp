@@ -23,15 +23,17 @@ static Color TypeColor(const String& type)
 
 Size WorldField::FieldSize() const
 {
-	if(!world) return Size(0, 0);
-	return Size((int)(world->GetWidth() * scale) + 1, (int)(world->GetHeight() * scale) + 1);
+	if(!driver) return Size(0, 0);
+	Sima::World& world = driver->World();
+	return Size((int)(world.GetWidth() * scale) + 1, (int)(world.GetHeight() * scale) + 1);
 }
 
 void WorldField::Paint(Draw& w)
 {
 	Size view = GetSize();
 	w.DrawRect(view, White());
-	if(!world) return;
+	if(!driver) return;
+	Sima::World& world = driver->World();
 
 	// The field is drawn in its own coordinates; the scroll position moves the origin.
 	w.Offset(-offset.x, -offset.y);
@@ -42,7 +44,7 @@ void WorldField::Paint(Draw& w)
 	w.DrawRect(0, 0, fs.cx, fs.cy, Color(245, 245, 240));
 
 	// Boundary: a thick brick-coloured frame for walls, a thin grey line for the torus.
-	if(world->GetWalls()) {
+	if(world.GetWalls()) {
 		Color brick(150, 60, 40);
 		w.DrawRect(0, 0, fs.cx, 4, brick);
 		w.DrawRect(0, fs.cy - 4, fs.cx, 4, brick);
@@ -58,8 +60,8 @@ void WorldField::Paint(Draw& w)
 	}
 
 	// Vision sectors of the animate agents: concentric arcs and radial lines (blue).
-	for(int i = 0; i < world->GetCount(); i++) {
-		Sima::Animate* a = dynamic_cast<Sima::Animate*>(&world->At(i));
+	for(int i = 0; i < world.GetCount(); i++) {
+		Sima::Animate* a = dynamic_cast<Sima::Animate*>(&world.At(i));
 		if(!a || !a->alive) continue;
 		const Sima::BodyParams& p = a->GetParams();
 		double half = p.halfVisionAngle;
@@ -84,8 +86,8 @@ void WorldField::Paint(Draw& w)
 	}
 
 	// Entities, in list order. Animate agents: green body, two eyes, black centre.
-	for(int i = 0; i < world->GetCount(); i++) {
-		Sima::WorldEntity& e = world->At(i);
+	for(int i = 0; i < world.GetCount(); i++) {
+		Sima::WorldEntity& e = world.At(i);
 		if(!e.alive) continue;
 		Point c = ToScreen(scale, e.position);
 		int r = max(1, (int)(e.radius * scale + 0.5));
@@ -108,8 +110,8 @@ void WorldField::Paint(Draw& w)
 	w.End();  // offset
 }
 
-WorldWindow::WorldWindow(One<Sima::World> w)
-	: world(pick(w))
+WorldWindow::WorldWindow(SimDriver& d)
+	: drv(d)
 {
 	Title("ARSini V1.3 ARSini World");
 	Sizeable().Zoomable();
@@ -120,11 +122,13 @@ WorldWindow::WorldWindow(One<Sima::World> w)
 	scaleEd.MinMax(1, 20);
 	skipEd.MinMax(1, 1000);
 	scaleEd <<= 2;
-	skipEd <<= 1;
+	skipEd <<= drv.GetSkip();
+	skipEd.WhenAction = [=] { drv.SetSkip(skipEd.GetData()); };
 	scaleEd.WhenAction = [=] { OnScale(); };
 
-	field.SetWorld(world.Get());
+	field.SetDriver(&drv);
 	field.SetScale(2);
+	drv.WhenChanged << [=] { Layout(); field.Refresh(); };
 	AddFrame(sb);
 	Add(scaleLabel.LeftPos(4, 44).TopPos(4, 20));
 	Add(scaleEd.LeftPos(50, 60).TopPos(2, 24));

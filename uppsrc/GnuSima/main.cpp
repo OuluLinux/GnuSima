@@ -1,11 +1,27 @@
 #include "ScenarioSelector.h"
 #include "WorldWindow.h"
-#include <Sima/Scenario/Scenario.h>
+#include "ControlWindow.h"
 
 using namespace Upp;
 
 // GnuSima application. -path DIR sets the directory that holds config/ (default: the
-// current directory). The GUI and TUI builds share these sources.
+// current directory). -world FILE skips the selector and opens the simulator windows on
+// that scenario (for checks). The GUI and TUI builds share these sources.
+
+namespace GnuSima {
+
+// Opens the world display and the control window on drv; closing either closes both.
+static void RunSimulator(SimDriver& drv)
+{
+	WorldWindow world(drv);
+	ControlWindow control(drv);
+	world.WhenClose = [&] { control.Close(); };
+	control.WhenClose = [&] { world.Close(); };
+	control.Open();
+	world.Run();
+}
+
+}
 
 #ifdef flagMAIN
 GUI_APP_MAIN
@@ -18,34 +34,23 @@ GUI_APP_MAIN
 	}
 	if(root.IsEmpty()) root = GetCurrentDirectory();
 
-	// -world FILE opens the world display window directly (no selector), for checks.
 	if(!worldFile.IsEmpty()) {
-		Sima::Scenario s;
-		Sima::BuildOptions options;
-		options.root = root;
+		GnuSima::SimDriver drv(root, worldFile);
 		String error;
-		if(!Sima::LoadScenarioFile(worldFile, options, s, error)) {
+		if(!drv.Load(error)) {
 			PromptOK("The scenario cannot be loaded:&" + error);
 			return;
 		}
-		One<Sima::World> built = MakeOne<Sima::World>(s.fieldWidth, s.fieldHeight, 1);
-		built->SetWalls(s.walls);
-		Vector<String> warnings;
-		if(!Sima::BuildScenario(s, *built, options, warnings, error)) {
-			PromptOK("The scenario cannot be built:&" + error);
-			return;
-		}
-		GnuSima::WorldWindow window(pick(built));
-		window.Run();
+		GnuSima::RunSimulator(drv);
 		return;
 	}
 
 	GnuSima::ScenarioSelector selector(root);
 	selector.Run();
-	// Start Scenario closes the selector with a world; the world display window runs next.
-	if(selector.HasWorld()) {
-		GnuSima::WorldWindow window(selector.TakeWorld());
-		window.Run();
+	// Start Scenario closes the selector with a built simulation; the windows run next.
+	if(selector.HasDriver()) {
+		One<GnuSima::SimDriver> drv = selector.TakeDriver();
+		GnuSima::RunSimulator(*drv);
 	}
 }
 #endif

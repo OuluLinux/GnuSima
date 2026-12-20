@@ -15,7 +15,11 @@ file
 	ScenarioSelector.h,
 	ScenarioSelector.cpp,
 	WorldWindow.h,
-	WorldWindow.cpp;
+	WorldWindow.cpp,
+	SimDriver.h,
+	SimDriver.cpp,
+	ControlWindow.h,
+	ControlWindow.cpp;
 
 mainconfig
 	"GUI" = "GUI",
