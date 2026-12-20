@@ -15,10 +15,13 @@ static void RunSimulator(SimDriver& drv)
 {
 	WorldWindow world(drv);
 	ControlWindow control(drv);
-	world.WhenClose = [&] { control.Close(); };
-	control.WhenClose = [&] { world.Close(); };
+	// Both windows are open, not modal. One event loop runs until the world window closes,
+	// and closing either window closes the other.
+	world.WhenClose = [&] { world.Close(); control.Close(); };
+	control.WhenClose = [&] { control.Close(); world.Close(); };
+	world.Open();
 	control.Open();
-	world.Run();
+	Ctrl::EventLoop(&world);
 }
 
 }
