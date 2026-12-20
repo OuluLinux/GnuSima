@@ -16,7 +16,7 @@ ControlWindow::ControlWindow(SimDriver& d)
 	menu.Set([=](Bar& bar) {
 		bar.Sub("File", [=](Bar& sub) { sub.Add("Exit", [=] { Close(); }); });
 	});
-	Add(menu.TopPos(0, 20).HSizePos());
+	AddFrame(menu);  // a frame sits above the window body, like a native menu bar
 
 	// Tab row as in 08 section 4.2. Only About has content; the others are not documented.
 	aboutTitle.SetLabel("ARSin World V 1.0");
